@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taxis de Nueva York · marzo 2019</title>
+<style>
+.viz-root{color-scheme:light;--surface-0:#f7f7f5;--surface-1:#ffffff;--border:#e6e6e6;--grid:#ececec;
+  --text-primary:#191919;--text-secondary:#666666;--series-1:#257de0;--series-1-soft:#cce3fd;--focus:#191919}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .viz-root{color-scheme:dark;
+  --surface-0:#111111;--surface-1:#191919;--border:#2e2e2e;--grid:#2a2a2a;--text-primary:#efefef;
+  --text-secondary:#9c9c9c;--series-1:#338ced;--series-1-soft:#1b3a5f;--focus:#efefef}}
+:root[data-theme="dark"] .viz-root{color-scheme:dark;--surface-0:#111111;--surface-1:#191919;--border:#2e2e2e;
+  --grid:#2a2a2a;--text-primary:#efefef;--text-secondary:#9c9c9c;--series-1:#338ced;--series-1-soft:#1b3a5f;--focus:#efefef}
+*{box-sizing:border-box}
+body{margin:0}
+.viz-root{font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--surface-0);
+  color:var(--text-primary);min-height:100vh;padding:24px}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font-size:22px;margin:0 0 4px}
+.sub{color:var(--text-secondary);margin:0 0 18px}
+.filtros{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-bottom:18px}
+.filtros label{display:flex;flex-direction:column;font-size:12px;color:var(--text-secondary);gap:4px}
+select,button{font:inherit;color:var(--text-primary);background:var(--surface-1);border:1px solid var(--border);
+  border-radius:8px;padding:6px 10px}
+button{cursor:pointer}
+select:focus-visible,button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:12px}
+.card{background:var(--surface-1);border:1px solid var(--border);border-radius:12px;padding:16px}
+.kpi .lbl{font-size:12px;color:var(--text-secondary)}
+.kpi .val{font-size:28px;font-weight:650;margin-top:2px;font-variant-numeric:tabular-nums}
+.kpi .nota{font-size:12px;color:var(--text-secondary)}
+.grid{display:grid;grid-template-columns:3fr 2fr;gap:12px;margin-bottom:12px}
+.card h2{font-size:14px;margin:0 0 2px}
+.card .desc{font-size:12px;color:var(--text-secondary);margin:0 0 8px}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{fill:var(--text-secondary);font-size:11px}
+.tt{position:fixed;pointer-events:none;background:var(--surface-1);color:var(--text-primary);border:1px solid var(--border);
+  border-radius:8px;padding:6px 9px;font-size:12px;box-shadow:0 4px 14px rgba(0,0,0,.12);display:none;z-index:9;white-space:nowrap}
+.tt b{font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--border)}
+th{color:var(--text-secondary);font-weight:500}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.pie{font-size:12px;color:var(--text-secondary);margin-top:16px}
+@media (max-width:820px){.kpis{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="viz-root">
+<div class="wrap">
+  <h1>Taxis de Nueva York · marzo 2019</h1>
+  <p class="sub">Muestra de viajes de la Comisión de Taxis y Limusinas de Nueva York (TLC). Usa los filtros para explorar.</p>
+
+  <div class="filtros" role="group" aria-label="Filtros">
+    <label>Distrito de origen <select id="f-borough"></select></label>
+    <label>Tipo de taxi <select id="f-color"></select></label>
+    <label>Medio de pago <select id="f-pago"></select></label>
+    <button id="f-reset" type="button">Quitar filtros</button>
+  </div>
+
+  <div class="kpis">
+    <div class="card kpi"><div class="lbl">Viajes</div><div class="val" id="k-viajes">–</div><div class="nota" id="k-viajes-n"></div></div>
+    <div class="card kpi"><div class="lbl">Ingreso total</div><div class="val" id="k-ingreso">–</div><div class="nota">USD, incluye propinas y peajes</div></div>
+    <div class="card kpi"><div class="lbl">Tarifa promedio</div><div class="val" id="k-tarifa">–</div><div class="nota" id="k-dist"></div></div>
+    <div class="card kpi"><div class="lbl">Propina con tarjeta</div><div class="val" id="k-propina">–</div><div class="nota">% sobre la tarifa (en efectivo no se registra)</div></div>
+  </div>
+
+  <div class="grid">
+    <div class="card"><h2>Viajes por día</h2><p class="desc">Pasa el cursor para ver el detalle de cada día.</p><svg id="g-dia" viewBox="0 0 640 230" role="img" aria-label="Viajes por día de marzo"></svg></div>
+    <div class="card"><h2>Ingreso por distrito de origen</h2><p class="desc">USD totales.</p><svg id="g-borough" viewBox="0 0 420 230" role="img" aria-label="Ingreso por distrito"></svg></div>
+  </div>
+  <div class="grid">
+    <div class="card"><h2>Viajes por hora del día</h2><p class="desc" id="d-hora"></p><svg id="g-hora" viewBox="0 0 640 230" role="img" aria-label="Viajes por hora del día"></svg></div>
+    <div class="card"><h2>Zonas con más viajes</h2><p class="desc">Top 8 zonas de origen.</p><table id="t-zonas"><thead><tr><th>Zona</th><th class="n">Viajes</th><th class="n">Tarifa prom.</th></tr></thead><tbody></tbody></table></div>
+  </div>
+  <p class="pie">Fuente: NYC Taxi &amp; Limousine Commission, muestra de 6.432 viajes distribuida con la librería seaborn. Elaborado por [Tu nombre] · Análisis de datos freelance.</p>
+</div>
+<div class="tt" id="tt" role="status" aria-live="polite"></div>
+</div>
+<script>
+const D = /*__DATOS__*/null;
+const N = D.dia.length;
+const fmt = new Intl.NumberFormat('es-CL');
+const usd = v => 'USD ' + new Intl.NumberFormat('es-CL',{maximumFractionDigits:0}).format(v);
+const usd2 = v => 'USD ' + new Intl.NumberFormat('es-CL',{minimumFractionDigits:2,maximumFractionDigits:2}).format(v);
+const NS = 'http://www.w3.org/2000/svg';
+const tt = document.getElementById('tt');
+const DIAS = ['lun','mar','mié','jue','vie','sáb','dom'];
+
+function opciones(id, cats, etiqueta){
+  const s = document.getElementById(id);
+  s.innerHTML = `<option value="-1">Todos</option>` + cats.map((c,i)=>`<option value="${i}">${c}</option>`).join('');
+  s.addEventListener('change', render);
+}
+opciones('f-borough', D.pickup_borough_cats);
+opciones('f-color', D.color_cats);
+opciones('f-pago', D.payment_cats);
+document.getElementById('f-reset').onclick = () => { ['f-borough','f-color','f-pago'].forEach(id=>document.getElementById(id).value='-1'); render(); };
+
+function el(tag, attrs, parent){ const e=document.createElementNS(NS,tag); for(const k in attrs) e.setAttribute(k,attrs[k]); if(parent) parent.appendChild(e); return e; }
+function showTT(ev, html){ tt.innerHTML=html; tt.style.display='block'; const x=Math.min(ev.clientX+14, innerWidth-tt.offsetWidth-8); tt.style.left=x+'px'; tt.style.top=(ev.clientY+14)+'px'; }
+function hideTT(){ tt.style.display='none'; }
+function niceMax(v){ if(v<=0) return 1; const p=Math.pow(10,Math.floor(Math.log10(v))); const m=v/p; return (m<=1?1:m<=2?2:m<=5?5:10)*p; }
+function ticks(max){ return [0,0.25,0.5,0.75,1].map(f=>f*max); }
+function corto(v){ return v>=1000 ? fmt.format(Math.round(v/100)/10)+' mil' : fmt.format(Math.round(v)); }
+
+function filtrar(){
+  const b=+document.getElementById('f-borough').value, c=+document.getElementById('f-color').value, p=+document.getElementById('f-pago').value;
+  const idx=[]; for(let i=0;i<N;i++){ if((b<0||D.pickup_borough[i]===b)&&(c<0||D.color[i]===c)&&(p<0||D.payment[i]===p)) idx.push(i); } return idx;
+}
+
+function barrasV(svg, valores, etiquetas, tipFn, opts){
+  svg.innerHTML=''; const W=640,H=230,ml=44,mr=8,mt=10,mb=26, iw=W-ml-mr, ih=H-mt-mb;
+  const max=niceMax(Math.max(...valores)); const g=el('g',{},svg);
+  ticks(max).forEach(t=>{ const y=mt+ih-t/max*ih; el('line',{x1:ml,x2:W-mr,y1:y,y2:y,stroke:'var(--grid)'},g); const tx=el('text',{x:ml-6,y:y+4,'text-anchor':'end'},g); tx.textContent=corto(t); });
+  const bw=iw/valores.length, gap=2;
+  valores.forEach((v,i)=>{
+    const h=v/max*ih, x=ml+i*bw+gap/2, y=mt+ih-h, w=bw-gap, r=Math.min(4,w/2,h);
+    const path = h>0 ? `M${x},${mt+ih} V${y+r} Q${x},${y} ${x+r},${y} H${x+w-r} Q${x+w},${y} ${x+w},${y+r} V${mt+ih} Z` : '';
+    const bar=el('path',{d:path,fill: opts&&opts.destacar===i ? 'var(--series-1)' : 'var(--series-1)', 'fill-opacity': opts&&opts.destacar!==undefined&&opts.destacar!==i?0.55:1},g);
+    const hit=el('rect',{x:ml+i*bw,y:mt,width:bw,height:ih,fill:'transparent'},g);
+    hit.addEventListener('mousemove',ev=>{bar.setAttribute('fill-opacity',1); showTT(ev,tipFn(i,v));});
+    hit.addEventListener('mouseleave',()=>{bar.setAttribute('fill-opacity', opts&&opts.destacar!==undefined&&opts.destacar!==i?0.55:1); hideTT();});
+    if(i%opts.cadaEtiqueta===0){ const t=el('text',{x:ml+i*bw+bw/2,y:H-8,'text-anchor':'middle'},g); t.textContent=etiquetas[i]; }
+  });
+}
+
+function linea(svg, valores, etiquetas, tipFn){
+  svg.innerHTML=''; const W=640,H=230,ml=44,mr=12,mt=10,mb=26, iw=W-ml-mr, ih=H-mt-mb;
+  const max=niceMax(Math.max(...valores)); const g=el('g',{},svg);
+  ticks(max).forEach(t=>{ const y=mt+ih-t/max*ih; el('line',{x1:ml,x2:W-mr,y1:y,y2:y,stroke:'var(--grid)'},g); const tx=el('text',{x:ml-6,y:y+4,'text-anchor':'end'},g); tx.textContent=corto(t); });
+  const X=i=>ml+i/(valores.length-1)*iw, Y=v=>mt+ih-v/max*ih;
+  el('path',{d:valores.map((v,i)=>(i?'L':'M')+X(i)+','+Y(v)).join(' '),fill:'none',stroke:'var(--series-1)','stroke-width':2,'stroke-linejoin':'round'},g);
+  etiquetas.forEach((e,i)=>{ if(i%5===0){ const t=el('text',{x:X(i),y:H-8,'text-anchor':'middle'},g); t.textContent=e; }});
+  const cross=el('line',{y1:mt,y2:mt+ih,stroke:'var(--text-secondary)','stroke-dasharray':'3 3',visibility:'hidden'},g);
+  const dot=el('circle',{r:5,fill:'var(--series-1)',stroke:'var(--surface-1)','stroke-width':2,visibility:'hidden'},g);
+  const hit=el('rect',{x:ml,y:mt,width:iw,height:ih,fill:'transparent'},g);
+  hit.addEventListener('mousemove',ev=>{ const pt=svg.createSVGPoint(); pt.x=ev.clientX; pt.y=ev.clientY; const p=pt.matrixTransform(svg.getScreenCTM().inverse());
+    const i=Math.max(0,Math.min(valores.length-1,Math.round((p.x-ml)/iw*(valores.length-1))));
+    cross.setAttribute('x1',X(i)); cross.setAttribute('x2',X(i)); cross.setAttribute('visibility','visible');
+    dot.setAttribute('cx',X(i)); dot.setAttribute('cy',Y(valores[i])); dot.setAttribute('visibility','visible'); showTT(ev,tipFn(i,valores[i])); });
+  hit.addEventListener('mouseleave',()=>{cross.setAttribute('visibility','hidden');dot.setAttribute('visibility','hidden');hideTT();});
+}
+
+function barrasH(svg, items, tipFn){
+  svg.innerHTML=''; const W=420,ml=92,mr=70,mt=6,fila=34; const H=Math.max(60,mt+items.length*fila+6);
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`); const iw=W-ml-mr; const max=Math.max(1,...items.map(d=>d.v)); const g=el('g',{},svg);
+  items.forEach((d,i)=>{ const y=mt+i*fila, h=fila-12, w=Math.max(0,d.v/max*iw), r=Math.min(4,h/2,w);
+    const lbl=el('text',{x:ml-8,y:y+h/2+4,'text-anchor':'end'},g); lbl.textContent=d.k; lbl.style.fill='var(--text-primary)';
+    el('path',{d: w>0?`M${ml},${y} H${ml+w-r} Q${ml+w},${y} ${ml+w},${y+r} V${y+h-r} Q${ml+w},${y+h} ${ml+w-r},${y+h} H${ml} Z`:'',fill:'var(--series-1)'},g);
+    const val=el('text',{x:ml+w+6,y:y+h/2+4},g); val.textContent=corto(d.v);
+    const hit=el('rect',{x:0,y:y-4,width:W,height:fila,fill:'transparent'},g);
+    hit.addEventListener('mousemove',ev=>showTT(ev,tipFn(d))); hit.addEventListener('mouseleave',hideTT); });
+}
+
+function render(){
+  const idx=filtrar(); const n=idx.length;
+  let ingreso=0, tarifa=0, dist=0, tipCard=0, fareCard=0; const card=D.payment_cats.indexOf('Tarjeta');
+  const porDia=new Array(31).fill(0), ingDia=new Array(31).fill(0), porHora=new Array(24).fill(0), porB={}, porZ={};
+  for(const i of idx){ ingreso+=D.total[i]; tarifa+=D.fare[i]; dist+=D.distance[i];
+    if(D.payment[i]===card){ tipCard+=D.tip[i]; fareCard+=D.fare[i]; }
+    porDia[D.dia[i]-1]++; ingDia[D.dia[i]-1]+=D.total[i]; porHora[D.hora[i]]++;
+    const b=D.pickup_borough_cats[D.pickup_borough[i]]; porB[b]=(porB[b]||0)+D.total[i];
+    const z=D.pickup_zone_cats[D.pickup_zone[i]]; (porZ[z]=porZ[z]||{n:0,f:0}); porZ[z].n++; porZ[z].f+=D.fare[i]; }
+  document.getElementById('k-viajes').textContent=fmt.format(n);
+  document.getElementById('k-viajes-n').textContent= n===N ? 'Todos los viajes del período' : `${(n/N*100).toFixed(0)}% del total (${fmt.format(N)})`;
+  document.getElementById('k-ingreso').textContent=usd(ingreso);
+  document.getElementById('k-tarifa').textContent= n? usd2(tarifa/n) : '–';
+  document.getElementById('k-dist').textContent= n? `Distancia promedio ${(dist/n).toFixed(1).replace('.',',')} millas` : '';
+  document.getElementById('k-propina').textContent= fareCard? (tipCard/fareCard*100).toFixed(1).replace('.',',')+'%' : '–';
+
+  const etqDia=porDia.map((_,i)=>String(i+1));
+  linea(document.getElementById('g-dia'), porDia, etqDia, (i,v)=>`<div>${DIAS[(i+4)%7]} ${i+1} de marzo</div><b>${fmt.format(v)}</b> viajes · ${usd(ingDia[i])}`);
+
+  const pico=porHora.indexOf(Math.max(...porHora));
+  document.getElementById('d-hora').textContent = n ? `La hora con más viajes es entre las ${pico}:00 y las ${pico+1}:00.` : 'Sin viajes con estos filtros.';
+  barrasV(document.getElementById('g-hora'), porHora, porHora.map((_,i)=>i+'h'), (i,v)=>`<div>${i}:00 – ${i+1}:00</div><b>${fmt.format(v)}</b> viajes`, {cadaEtiqueta:3, destacar:n?pico:undefined});
+
+  const items=Object.entries(porB).map(([k,v])=>({k,v})).sort((a,b)=>b.v-a.v);
+  barrasH(document.getElementById('g-borough'), items, d=>`<div>${d.k}</div><b>${usd(d.v)}</b> · ${(d.v/ingreso*100).toFixed(1).replace('.',',')}% del ingreso`);
+
+  const tb=document.querySelector('#t-zonas tbody');
+  tb.innerHTML=Object.entries(porZ).sort((a,b)=>b[1].n-a[1].n).slice(0,8)
+    .map(([z,o])=>`<tr><td>${z}</td><td class="n">${fmt.format(o.n)}</td><td class="n">${usd2(o.f/o.n)}</td></tr>`).join('');
+}
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "observaciones": 2318,
+  "tiendas": 172,
+  "semanas": 117,
+  "elasticidad": -1.155,
+  "ee_agrupado": 0.227,
+  "ic95_bootstrap": [
+    -1.602,
+    -0.761
+  ],
+  "prob_elastica": 0.782,
+  "elasticidad_sin_controles": -2.721,
+  "r2": 0.727,
+  "precio_lista": 5.64,
+  "precio_mediano": 4.97,
+  "costo_supuesto": 3.39,
+  "elasticidad_quiebre_descuento_10": -2.73,
+  "descuento_10_alza_necesaria": 0.333,
+  "descuento_10_alza_modelo": 0.129,
+  "descuento_10_prob_se_paga": 0.0,
+  "precio_optimo_formula": 25.24
+}

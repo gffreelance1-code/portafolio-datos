@@ -1,0 +1,29 @@
+{
+  "clientes": 7043,
+  "tasa_fuga": 0.265,
+  "modelo_elegido": "Regresión logística",
+  "auc_cv": {
+    "Regresión logística": 0.844,
+    "Gradient boosting": 0.838
+  },
+  "auc_prueba": {
+    "Regresión logística": 0.847,
+    "Gradient boosting": 0.84
+  },
+  "captura_top20": 0.505,
+  "pct_optimo_contactar": 0.399,
+  "utilidad_optima_cartera_usd": 167297,
+  "utilidad_si_se_llama_a_todos_usd": -30470,
+  "fuga_mes_a_mes": 0.427,
+  "fuga_dos_anos": 0.028,
+  "importancia_top": {
+    "Antigüedad": 0.1718,
+    "Tipo de contrato": 0.0363,
+    "Servicio de internet": 0.0186,
+    "Total facturado": 0.0121,
+    "Soporte técnico": 0.0047,
+    "Seguridad en línea": 0.0043,
+    "Medio de pago": 0.0041,
+    "Cargo mensual": 0.0037
+  }
+}

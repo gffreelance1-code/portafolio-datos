@@ -1,0 +1,4 @@
+indicador,real,sesgo_sin_ponderar,rmse_sin_ponderar,sesgo_calibrada,rmse_calibrada,reduccion_error_pct
+% con ingreso > USD 50 mil,0.2408,0.0652,0.0663,0.0001,0.0116,82.5
+% casados,0.4735,-0.0003,0.0123,0.0007,0.0126,-2.4
+Horas trabajadas por semana,40.4375,1.0514,1.0921,-0.026,0.3628,66.8

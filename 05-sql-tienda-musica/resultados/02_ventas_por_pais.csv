@@ -1,0 +1,11 @@
+pais,clientes,ventas,ventas_por_cliente,participacion_pct,acumulado_pct
+USA,13,523.06,40.24,22.5,22.5
+Canada,8,303.96,37.99,13.1,35.5
+France,5,195.1,39.02,8.4,43.9
+Brazil,5,190.1,38.02,8.2,52.1
+Germany,4,156.48,39.12,6.7,58.8
+United Kingdom,3,112.86,37.62,4.8,63.6
+Czech Republic,2,90.24,45.12,3.9,67.5
+Portugal,2,77.24,38.62,3.3,70.8
+India,2,75.26,37.63,3.2,74.0
+Chile,1,46.62,46.62,2.0,76.1

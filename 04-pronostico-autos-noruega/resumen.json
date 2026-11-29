@@ -1,0 +1,24 @@
+{
+  "meses": 121,
+  "mape": {
+    "Naive estacional": 0.0651,
+    "Regresión estacional": 0.0684,
+    "Holt-Winters": 0.0655,
+    "Combinación (promedio)": 0.0585
+  },
+  "mejor": "Combinación (promedio)",
+  "pronostico_12m_total": 161541,
+  "ventas_ultimos_12m": 156667,
+  "cuota_2011": {
+    "electricos": 1.4,
+    "hibridos": 2.8,
+    "diesel": 75.6
+  },
+  "cuota_2016": {
+    "electricos": 15.7,
+    "hibridos": 24.5,
+    "diesel": 31.6
+  },
+  "co2_2011": 134.0,
+  "co2_2016": 93.3
+}

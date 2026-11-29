@@ -1,0 +1,60 @@
+CustomerId,cliente,pais,recencia_dias,frecuencia,monto,r,f,m,segmento
+46,Hugh O'Reilly,Ireland,49,7,45.62,4,4,4,Campeones
+6,Helena Holý,Czech Republic,40,7,49.62,4,4,4,Campeones
+25,Victor Stevens,USA,18,7,42.62,4,4,4,Campeones
+44,Terhi Hämäläinen,Finland,9,7,41.62,4,4,4,Campeones
+45,Ladislav Kovács,Hungary,156,7,45.62,3,4,4,Campeones
+24,Frank Ralston,USA,125,7,43.62,3,4,4,Campeones
+48,Johannes Van der Berg,Netherlands,102,7,40.62,3,4,4,Campeones
+26,Richard Cunningham,USA,262,7,47.62,2,4,4,En riesgo (valiosos que se enfrían)
+5,František Wichterlová,Czech Republic,231,7,40.62,2,4,4,En riesgo (valiosos que se enfrían)
+28,Julia Barnett,USA,218,7,43.62,2,4,4,En riesgo (valiosos que se enfrían)
+37,Fynn Zimmermann,Germany,203,7,43.62,2,4,4,En riesgo (valiosos que se enfrían)
+43,Isabelle Mercier,France,200,7,40.62,2,4,4,En riesgo (valiosos que se enfrían)
+7,Astrid Gruber,Austria,187,7,42.62,2,4,4,En riesgo (valiosos que se enfrían)
+57,Luis Rojas,Chile,435,7,46.62,1,4,4,En riesgo (valiosos que se enfrían)
+42,Wyatt Girard,France,50,7,39.62,4,3,3,Campeones
+56,Diego Gutiérrez,Argentina,45,7,37.62,4,3,3,Campeones
+20,Dan Miller,USA,32,7,39.62,4,3,3,Campeones
+58,Manoj Pareek,India,1,7,38.62,4,3,3,Campeones
+1,Luís Gonçalves,Brazil,138,7,39.62,3,3,3,Campeones
+39,Camille Bernard,France,107,7,38.62,3,3,3,Campeones
+3,François Tremblay,Canada,94,7,39.62,3,3,3,Campeones
+4,Bjørn Hansen,Norway,81,7,39.62,3,3,3,Campeones
+22,Heather Leacock,USA,169,7,39.62,2,3,3,En riesgo (valiosos que se enfrían)
+17,Jack Smith,USA,510,7,39.62,1,3,3,En riesgo (valiosos que se enfrían)
+40,Dominique Lefebvre,France,497,7,38.62,1,3,3,En riesgo (valiosos que se enfrían)
+19,Tim Goyer,USA,466,7,38.62,1,3,3,En riesgo (valiosos que se enfrían)
+34,João Fernandes,Portugal,448,7,39.62,1,3,3,En riesgo (valiosos que se enfrían)
+51,Joakim Johansson,Sweden,386,7,38.62,1,3,3,En riesgo (valiosos que se enfrían)
+15,Jennifer Peterson,Canada,373,7,38.62,1,3,3,En riesgo (valiosos que se enfrían)
+41,Marc Dubois,France,63,7,37.62,4,2,2,Prometedores
+50,Enrique Muñoz,Spain,48,7,37.62,4,2,2,Prometedores
+35,Madalena Sampaio,Portugal,14,7,37.62,4,2,2,Prometedores
+31,Martha Silk,Canada,164,7,37.62,3,2,2,Prometedores
+54,Steve Murray,United Kingdom,141,7,37.62,3,2,2,Prometedores
+33,Ellie Sullivan,Canada,110,7,37.62,3,2,2,Prometedores
+32,Aaron Mitchell,Canada,311,7,37.62,2,2,2,Dormidos
+47,Lucas Mancini,Italy,293,7,37.62,2,2,2,Dormidos
+49,Stanisław Wójcik,Poland,249,7,37.62,2,2,2,Dormidos
+52,Emma Jones,United Kingdom,195,7,37.62,2,2,2,Dormidos
+38,Niklas Schröder,Germany,541,7,37.62,1,2,2,Dormidos
+55,Mark Taylor,Australia,479,7,37.62,1,2,2,Dormidos
+36,Hannah Schneider,Germany,404,7,37.62,1,2,2,Dormidos
+30,Edward Francis,Canada,355,7,37.62,1,2,2,Dormidos
+53,Phil Hughes,United Kingdom,342,7,37.62,1,2,2,Dormidos
+21,Kathy Chase,USA,19,7,37.62,4,1,1,Prometedores
+23,John Gordon,USA,19,7,37.62,4,1,1,Prometedores
+29,Robert Brown,Canada,17,7,37.62,4,1,1,Prometedores
+10,Eduardo Martins,Brazil,133,7,37.62,3,1,1,Prometedores
+8,Daan Peeters,Belgium,80,7,37.62,3,1,1,Prometedores
+12,Roberto Almeida,Brazil,79,7,37.62,3,1,1,Prometedores
+18,Michelle Brooks,USA,76,7,37.62,3,1,1,Prometedores
+27,Patrick Gray,USA,71,7,37.62,3,1,1,Prometedores
+9,Kara Nielsen,Denmark,324,7,37.62,2,1,1,Dormidos
+11,Alexandre Rocha,Brazil,280,7,37.62,2,1,1,Dormidos
+14,Mark Philips,Canada,226,7,37.62,2,1,1,Dormidos
+16,Frank Harris,USA,172,7,37.62,2,1,1,Dormidos
+59,Puja Srivastava,India,572,6,36.64,1,1,1,Dormidos
+2,Leonie Köhler,Germany,528,7,37.62,1,1,1,Dormidos
+13,Fernanda Ramos,Brazil,417,7,37.62,1,1,1,Dormidos

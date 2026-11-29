@@ -1,0 +1,81 @@
+{
+  "poblacion": 32561,
+  "n_muestra": 1500,
+  "simulaciones": 500,
+  "replicas_bootstrap": 300,
+  "deff_kish": 1.55,
+  "n_efectivo": 967,
+  "una_encuesta": [
+    {
+      "indicador": "% con ingreso > USD 50 mil",
+      "real": 0.2408,
+      "sin_ponderar": 0.294,
+      "ic95_sin": [
+        0.2713,
+        0.319
+      ],
+      "calibrada": 0.2313,
+      "ic95_calibrada": [
+        0.2103,
+        0.2527
+      ]
+    },
+    {
+      "indicador": "% casados",
+      "real": 0.4735,
+      "sin_ponderar": 0.4687,
+      "ic95_sin": [
+        0.4426,
+        0.494
+      ],
+      "calibrada": 0.4677,
+      "ic95_calibrada": [
+        0.4418,
+        0.4924
+      ]
+    },
+    {
+      "indicador": "Horas trabajadas por semana",
+      "real": 40.4375,
+      "sin_ponderar": 41.59,
+      "ic95_sin": [
+        40.8676,
+        42.2445
+      ],
+      "calibrada": 40.9483,
+      "ic95_calibrada": [
+        40.1581,
+        41.7885
+      ]
+    }
+  ],
+  "montecarlo": [
+    {
+      "indicador": "% con ingreso > USD 50 mil",
+      "real": 0.2408,
+      "sesgo_sin_ponderar": 0.0652,
+      "rmse_sin_ponderar": 0.0663,
+      "sesgo_calibrada": 0.0001,
+      "rmse_calibrada": 0.0116,
+      "reduccion_error_pct": 82.5
+    },
+    {
+      "indicador": "% casados",
+      "real": 0.4735,
+      "sesgo_sin_ponderar": -0.0003,
+      "rmse_sin_ponderar": 0.0123,
+      "sesgo_calibrada": 0.0007,
+      "rmse_calibrada": 0.0126,
+      "reduccion_error_pct": -2.4
+    },
+    {
+      "indicador": "Horas trabajadas por semana",
+      "real": 40.4375,
+      "sesgo_sin_ponderar": 1.0514,
+      "rmse_sin_ponderar": 1.0921,
+      "sesgo_calibrada": -0.026,
+      "rmse_calibrada": 0.3628,
+      "reduccion_error_pct": 66.8
+    }
+  ]
+}

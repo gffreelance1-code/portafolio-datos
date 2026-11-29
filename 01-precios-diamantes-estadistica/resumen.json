@@ -1,0 +1,11 @@
+{
+  "n_modelo":43050.0,
+  "n_prueba":10725.0,
+  "r2_entrenamiento":0.983,
+  "r2_prueba_log":0.982,
+  "mape_prueba":0.106,
+  "elasticidad":1.884,
+  "prima_IF_vs_I1_pct":202.7,
+  "prima_D_vs_J_pct":66.0,
+  "prima_Ideal_vs_Fair_pct":17.8
+}
