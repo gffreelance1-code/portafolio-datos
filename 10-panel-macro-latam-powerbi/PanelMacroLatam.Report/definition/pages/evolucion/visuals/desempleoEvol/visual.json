@@ -1,0 +1,91 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "desempleoEvol",
+  "position": {
+    "x": 260,
+    "y": 400,
+    "z": 0,
+    "width": 1000,
+    "height": 300
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Macro"
+                    }
+                  },
+                  "Property": "Año"
+                }
+              },
+              "queryRef": "Macro.Año",
+              "nativeQueryRef": "Año"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Macro"
+                    }
+                  },
+                  "Property": "Desempleo"
+                }
+              },
+              "queryRef": "Macro.Desempleo",
+              "nativeQueryRef": "Desempleo"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Macro"
+                    }
+                  },
+                  "Property": "Desempleo región"
+                }
+              },
+              "queryRef": "Macro.Desempleo región",
+              "nativeQueryRef": "Desempleo región"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Tasa de desempleo: selección vs. América Latina y el Caribe'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

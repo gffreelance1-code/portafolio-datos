@@ -1,7 +1,7 @@
 # Portafolio de análisis de datos
 
-**[Tu nombre]** · Analista de datos y estadística freelance · Chile
-[LinkedIn](#) · [Workana](#) · [Upwork](#) · [correo@ejemplo.com](#)
+**Guillermo Figueroa** · Analista de datos y estadística freelance · Chile
+[GitHub](https://github.com/gffreelance1-code)
 
 Ayudo a empresas a convertir sus datos en decisiones: análisis estadístico, dashboards y modelos predictivos, explicados en lenguaje de negocio. Trabajo en **Python, R, SQL, Power BI y Excel**, en español e inglés.
 
@@ -17,6 +17,8 @@ Ayudo a empresas a convertir sus datos en decisiones: análisis estadístico, da
 | 6 | [¿Por qué los clientes no recomiendan?](06-texto-resenas-clientes/) | Análisis de 22 mil reseñas: detecta reseñas negativas (AUC 0,96) y cuantifica los temas de queja por departamento. | Python · NLP · TF-IDF |
 | 7 | [Corregir el sesgo de una encuesta](07-calibracion-encuestas/) | Calibración por raking validada con 500 encuestas simuladas: el error baja 82% y se informa el n efectivo. | Python · muestreo · bootstrap · Monte Carlo |
 | 8 | [¿Conviene hacer descuentos?](08-elasticidad-descuentos-retail/) | Elasticidad precio con efectos fijos en 172 tiendas: ningún descuento se paga; el análisis ingenuo decía lo contrario. | Python · econometría · pricing |
+| 9 | [Dashboard comercial en Power BI](09-dashboard-ventas-ecommerce-powerbi/) | 534 mil ventas de un e-commerce en 3 páginas: ventas, clientes nuevos vs. recurrentes, productos y devoluciones. El 20% de los clientes genera el 75% de las ventas. | Power BI · Power Query · DAX · modelo estrella |
+| 10 | [Panel macroeconómico de Latinoamérica](10-panel-macro-latam-powerbi/) | 17 países y 9 indicadores del Banco Mundial (2000–2024), con agregados bien ponderados y comparador de países. | Power BI · DAX · API Banco Mundial |
 
 <p align="center">
   <img src="02-dashboard-taxis-nyc/captura.png" width="85%" alt="Dashboard de taxis de Nueva York">
@@ -37,7 +39,7 @@ Ayudo a empresas a convertir sus datos en decisiones: análisis estadístico, da
 
 - **Cada proyecto parte de una pregunta de negocio** y termina en recomendaciones concretas, con supuestos y limitaciones explícitos.
 - **Validación honesta:** datos de prueba que el modelo no vio, backtesting, bootstrap o simulación, según el caso.
-- **100% reproducibles:** un script regenera todos los números y gráficos. Se verifican automáticamente en cada cambio (GitHub Actions).
+- **100% reproducibles:** un script regenera todos los números y gráficos. Se verifican automáticamente en cada cambio (GitHub Actions). Los proyectos de Power BI se guardan como texto (`.pbip`) y se revisa su estructura en cada cambio.
 
 ## Cómo trabajo
 
@@ -57,12 +59,14 @@ Ayudo a empresas a convertir sus datos en decisiones: análisis estadístico, da
 ## Reproducir los proyectos
 
 ```bash
-git clone https://github.com/<tu-usuario>/portafolio-datos.git
+git clone https://github.com/gffreelance1-code/portafolio-datos.git
 cd portafolio-datos
 python -m venv .venv && .venv\Scripts\activate      # en Windows
 pip install -r requirements.txt
 python ejecutar_todo.py                              # o cada script por separado
 ```
+
+Los proyectos 9 y 10 se abren con Power BI Desktop. Las instrucciones están en el README de cada uno.
 
 ## Fuentes de datos
 
@@ -76,12 +80,14 @@ Todos los datos son públicos y se incluyen solo con fines demostrativos.
 - **Reseñas:** *Women's E-Commerce Clothing Reviews* (anonimizado), vía [selva86/datasets](https://github.com/selva86/datasets).
 - **Encuestas:** dataset *Adult* del [UCI Machine Learning Repository](https://archive.ics.uci.edu/dataset/2/adult) (CC BY 4.0).
 - **Retail:** dataset de ejemplo de elasticidad precio, vía [selva86/datasets](https://github.com/selva86/datasets).
+- **E-commerce:** [Online Retail](https://archive.ics.uci.edu/dataset/352/online+retail) del UCI Machine Learning Repository (CC BY 4.0).
+- **Macroeconomía:** [World Development Indicators](https://datatopics.worldbank.org/world-development-indicators/) del Banco Mundial (CC BY 4.0).
 
 ---
 
 ## English summary
 
-Freelance data analyst and statistician based in Chile, working in Spanish and English. This portfolio contains 8 end-to-end, fully reproducible projects, each answering a business question:
+Freelance data analyst and statistician based in Chile, working in Spanish and English. This portfolio contains 10 end-to-end, fully reproducible projects, each answering a business question:
 
 1. **Hedonic pricing model** (diamonds): log-log regression with robust standard errors; 10.6% MAPE on held-out data.
 2. **Interactive dashboard** (NYC taxis): single-file HTML/JS dashboard with filters, tooltips and dark mode.
@@ -91,5 +97,7 @@ Freelance data analyst and statistician based in Chile, working in Spanish and E
 6. **Text analytics** (22k product reviews): TF-IDF + logistic regression (AUC 0.96) and complaint-theme lift by department.
 7. **Survey weighting** (UCI Adult): raking calibration, bootstrap CIs, Kish design effect, validated with 500 Monte Carlo surveys.
 8. **Price elasticity** (retail, 172 stores): two-way fixed effects with clustered SEs and bootstrap; shows that discounts destroy margin, and that a naive model would have concluded the opposite.
+9. **Power BI sales dashboard** (UCI Online Retail, 534k rows): star schema, Power Query cleaning and DAX measures for new vs. returning customers, rolling averages and returns.
+10. **Power BI macroeconomic panel** (World Bank, 17 Latin American countries, 2000–2024): GDP-weighted and population-weighted aggregates, median inflation and a country comparator.
 
-Every script runs in CI on each push. Contact: [LinkedIn](#) · [Upwork](#).
+Every Python script runs in CI on each push, and the Power BI projects (saved as text-based `.pbip`) are structurally validated. Contact: [GitHub](https://github.com/gffreelance1-code).

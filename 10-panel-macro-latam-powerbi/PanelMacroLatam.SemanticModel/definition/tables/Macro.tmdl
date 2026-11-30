@@ -1,0 +1,192 @@
+table Macro
+
+	measure 'PIB (USD mil millones)' =
+			VAR anio = MAX ( Macro[Año] )
+			RETURN
+			    CALCULATE ( SUM ( Macro[PIB_USD] ) / 1e9, Macro[Año] = anio, Paises[Tipo] = "País" )
+		formatString: "US$"#,0
+		displayFolder: Nivel
+
+	measure 'Población (millones)' =
+			VAR anio = MAX ( Macro[Año] )
+			RETURN
+			    CALCULATE ( SUM ( Macro[Poblacion] ) / 1e6, Macro[Año] = anio, Paises[Tipo] = "País" )
+		formatString: #,0.0
+		displayFolder: Nivel
+
+	measure 'PIB per cápita PPA' =
+			VAR anio = MAX ( Macro[Año] )
+			RETURN
+			    CALCULATE ( DIVIDE ( SUMX ( FILTER ( Macro, NOT ISBLANK ( Macro[PIBpcPPA] ) ), Macro[PIBpcPPA] * Macro[Poblacion] ), SUMX ( FILTER ( Macro, NOT ISBLANK ( Macro[PIBpcPPA] ) ), Macro[Poblacion] ) ) / 100 * 100, Macro[Año] = anio, Paises[Tipo] = "País" )
+		formatString: "US$"#,0
+		displayFolder: Nivel
+
+	measure 'Crecimiento PIB' =
+			VAR anio = MAX ( Macro[Año] )
+			RETURN
+			    CALCULATE ( DIVIDE ( SUMX ( FILTER ( Macro, NOT ISBLANK ( Macro[CrecimientoPIB] ) ), Macro[CrecimientoPIB] * Macro[PIB_USD] ), SUMX ( FILTER ( Macro, NOT ISBLANK ( Macro[CrecimientoPIB] ) ), Macro[PIB_USD] ) ) / 100, Macro[Año] = anio, Paises[Tipo] = "País" )
+		formatString: 0.0%
+		displayFolder: Actividad
+
+	measure 'Inflación (mediana)' =
+			VAR anio = MAX ( Macro[Año] )
+			RETURN
+			    CALCULATE ( MEDIAN ( Macro[Inflacion] ) / 100, Macro[Año] = anio, Paises[Tipo] = "País" )
+		formatString: 0.0%
+		displayFolder: Precios
+
+	measure Desempleo =
+			VAR anio = MAX ( Macro[Año] )
+			RETURN
+			    CALCULATE ( DIVIDE ( SUMX ( FILTER ( Macro, NOT ISBLANK ( Macro[Desempleo] ) ), Macro[Desempleo] * Macro[Poblacion] ), SUMX ( FILTER ( Macro, NOT ISBLANK ( Macro[Desempleo] ) ), Macro[Poblacion] ) ) / 100, Macro[Año] = anio, Paises[Tipo] = "País" )
+		formatString: 0.0%
+		displayFolder: Empleo
+
+	measure 'Exportaciones (% PIB)' =
+			VAR anio = MAX ( Macro[Año] )
+			RETURN
+			    CALCULATE ( DIVIDE ( SUMX ( FILTER ( Macro, NOT ISBLANK ( Macro[Exportaciones] ) ), Macro[Exportaciones] * Macro[PIB_USD] ), SUMX ( FILTER ( Macro, NOT ISBLANK ( Macro[Exportaciones] ) ), Macro[PIB_USD] ) ) / 100, Macro[Año] = anio, Paises[Tipo] = "País" )
+		formatString: 0.0%
+		displayFolder: Sector externo
+
+	measure 'IED (% PIB)' =
+			VAR anio = MAX ( Macro[Año] )
+			RETURN
+			    CALCULATE ( DIVIDE ( SUMX ( FILTER ( Macro, NOT ISBLANK ( Macro[IED] ) ), Macro[IED] * Macro[PIB_USD] ), SUMX ( FILTER ( Macro, NOT ISBLANK ( Macro[IED] ) ), Macro[PIB_USD] ) ) / 100, Macro[Año] = anio, Paises[Tipo] = "País" )
+		formatString: 0.0%
+		displayFolder: Sector externo
+
+	measure 'Cuenta corriente (% PIB)' =
+			VAR anio = MAX ( Macro[Año] )
+			RETURN
+			    CALCULATE ( DIVIDE ( SUMX ( FILTER ( Macro, NOT ISBLANK ( Macro[CuentaCorriente] ) ), Macro[CuentaCorriente] * Macro[PIB_USD] ), SUMX ( FILTER ( Macro, NOT ISBLANK ( Macro[CuentaCorriente] ) ), Macro[PIB_USD] ) ) / 100, Macro[Año] = anio, Paises[Tipo] = "País" )
+		formatString: 0.0%
+		displayFolder: Sector externo
+
+	measure 'Crecimiento PIB región' =
+			VAR anio = MAX ( Macro[Año] )
+			RETURN
+			    CALCULATE ( CALCULATE ( AVERAGE ( Macro[CrecimientoPIB] ), Paises[ISO3] = "LCN", REMOVEFILTERS ( Paises ) ) / 100, Macro[Año] = anio )
+		formatString: 0.0%
+		displayFolder: Región
+
+	measure 'Desempleo región' =
+			VAR anio = MAX ( Macro[Año] )
+			RETURN
+			    CALCULATE ( CALCULATE ( AVERAGE ( Macro[Desempleo] ), Paises[ISO3] = "LCN", REMOVEFILTERS ( Paises ) ) / 100, Macro[Año] = anio )
+		formatString: 0.0%
+		displayFolder: Región
+
+	measure 'Inflación región' =
+			VAR anio = MAX ( Macro[Año] )
+			RETURN
+			    CALCULATE ( CALCULATE ( AVERAGE ( Macro[Inflacion] ), Paises[ISO3] = "LCN", REMOVEFILTERS ( Paises ) ) / 100, Macro[Año] = anio )
+		formatString: 0.0%
+		displayFolder: Región
+
+	measure 'Crecimiento acumulado desde 2000' =
+			VAR anio = MAX ( Macro[Año] )
+			RETURN
+			    IF (
+			        HASONEVALUE ( Paises[ISO3] ),
+			        CALCULATE (
+			            PRODUCTX ( Macro, 1 + Macro[CrecimientoPIB] / 100 ) - 1,
+			            Macro[Año] <= anio,
+			            Paises[Tipo] = "País"
+			        )
+			    )
+		formatString: 0%
+		displayFolder: Actividad
+
+	column ISO3
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: ISO3
+
+	column 'Año'
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Año
+
+	column CrecimientoPIB
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: CrecimientoPIB
+
+	column PIBpcPPA
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: PIBpcPPA
+
+	column PIB_USD
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: PIB_USD
+
+	column Inflacion
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: Inflacion
+
+	column Desempleo
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: Desempleo
+
+	column CuentaCorriente
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: CuentaCorriente
+
+	column Exportaciones
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: Exportaciones
+
+	column IED
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: IED
+
+	column Poblacion
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: Poblacion
+
+	partition Macro = m
+		mode: import
+		source =
+			let
+			    Origen = Csv.Document(File.Contents(CarpetaDatos & "banco_mundial_latam.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+			    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+			    Columnas = Table.SelectColumns(Encabezados, {"pais_iso3", "indicador_codigo", "anio", "valor"}),
+			    Vacios = Table.ReplaceValue(Columnas, "", null, Replacer.ReplaceValue, {"valor"}),
+			    Tipos = Table.TransformColumnTypes(Vacios, {{"anio", Int64.Type}, {"valor", type number}}, "en-US"),
+			    Mapa = [
+			        #"NY.GDP.MKTP.KD.ZG" = "CrecimientoPIB",
+			        #"NY.GDP.PCAP.PP.KD" = "PIBpcPPA",
+			        #"NY.GDP.MKTP.CD" = "PIB_USD",
+			        #"FP.CPI.TOTL.ZG" = "Inflacion",
+			        #"SL.UEM.TOTL.ZS" = "Desempleo",
+			        #"BN.CAB.XOKA.GD.ZS" = "CuentaCorriente",
+			        #"NE.EXP.GNFS.ZS" = "Exportaciones",
+			        #"BX.KLT.DINV.WD.GD.ZS" = "IED",
+			        #"SP.POP.TOTL" = "Poblacion"
+			    ],
+			    Nombres = Table.TransformColumns(Tipos, {{"indicador_codigo", each Record.Field(Mapa, _), type text}}),
+			    Pivote = Table.Pivot(Nombres, Record.FieldValues(Mapa), "indicador_codigo", "valor"),
+			    TiposPivote = Table.TransformColumnTypes(Pivote, List.Transform(Record.FieldValues(Mapa), each {_, type number})),
+			    Renombrado = Table.RenameColumns(TiposPivote, {{"pais_iso3", "ISO3"}, {"anio", "Año"}})
+			in
+			    Renombrado

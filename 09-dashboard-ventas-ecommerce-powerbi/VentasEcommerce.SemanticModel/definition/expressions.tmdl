@@ -1,0 +1,35 @@
+expression CarpetaDatos = "C:\portafolio-datos\09-dashboard-ventas-ecommerce-powerbi\datos\" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	annotation PBI_ResultType = Text
+
+expression Base =
+		let
+		    Origen = Excel.Workbook(File.Contents(CarpetaDatos & "online_retail.xlsx"), true, true),
+		    Hoja = Origen{[Item = "Online Retail", Kind = "Sheet"]}[Data],
+		    SinDuplicados = Table.Distinct(Hoja),
+		    Tipos = Table.TransformColumns(SinDuplicados, {
+		        {"InvoiceNo", each Text.Trim(Text.From(_)), type text},
+		        {"StockCode", each Text.Upper(Text.Trim(Text.From(_))), type text},
+		        {"Description", each if _ = null then null else Text.Trim(Text.From(_)), type nullable text},
+		        {"Quantity", each Int64.From(_), Int64.Type},
+		        {"InvoiceDate", each DateTime.From(_), type datetime},
+		        {"UnitPrice", each Number.From(_), type number},
+		        {"CustomerID", each if _ = null then null else Int64.From(_), Int64.Type},
+		        {"Country", each Text.Trim(Text.From(_)), type text}
+		    }),
+		    Paises = Table.TransformColumns(Tipos, {{"Country", each if _ = "EIRE" then "Ireland" else if _ = "RSA" then "South Africa" else _, type text}}),
+		    PrecioValido = Table.SelectRows(Paises, each [UnitPrice] > 0),
+		    ConTipo = Table.AddColumn(PrecioValido, "Tipo", each if Text.StartsWith([InvoiceNo], "C") then "Devolución" else "Venta", type text),
+		    Coherentes = Table.SelectRows(ConTipo, each ([Tipo] = "Venta" and [Quantity] > 0) or ([Tipo] = "Devolución" and [Quantity] < 0)),
+		    ConCategoria = Table.AddColumn(Coherentes, "Categoría", each
+		        if Text.Length([StockCode]) >= 5 and List.AllTrue(List.Transform(Text.ToList(Text.Start([StockCode], 5)), (d) => Text.Contains("0123456789", d)))
+		        then "Producto" else "Cargo/ajuste", type text),
+		    ConImporte = Table.AddColumn(ConCategoria, "Importe", each [Quantity] * [UnitPrice], type number),
+		    ConFecha = Table.AddColumn(ConImporte, "Fecha", each DateTime.Date([InvoiceDate]), type date),
+		    ConHora = Table.AddColumn(ConFecha, "Hora", each Time.Hour([InvoiceDate]), Int64.Type),
+		    Renombrado = Table.RenameColumns(ConHora, {
+		        {"InvoiceNo", "Factura"}, {"StockCode", "CodigoProducto"}, {"Description", "Descripcion"},
+		        {"Quantity", "Cantidad"}, {"UnitPrice", "Precio unitario"}, {"CustomerID", "ClienteID"}, {"Country", "País"}
+		    })
+		in
+		    Renombrado
+	annotation PBI_ResultType = Table

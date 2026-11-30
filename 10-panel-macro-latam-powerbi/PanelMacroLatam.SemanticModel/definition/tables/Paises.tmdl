@@ -1,0 +1,52 @@
+table Paises
+
+	column ISO3
+		dataType: string
+		isKey
+		summarizeBy: none
+		sourceColumn: ISO3
+
+	column 'País'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: País
+
+	column 'Subregión'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Subregión
+
+	column Tipo
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Tipo
+
+	partition Paises = m
+		mode: import
+		source =
+			let
+			    Fuente = #table(
+			        type table [ISO3 = text, País = text, Subregión = text, Tipo = text],
+			        {
+			            {"ARG", "Argentina", "Sudamérica", "País"},
+			            {"BOL", "Bolivia", "Sudamérica", "País"},
+			            {"BRA", "Brasil", "Sudamérica", "País"},
+			            {"CHL", "Chile", "Sudamérica", "País"},
+			            {"COL", "Colombia", "Sudamérica", "País"},
+			            {"ECU", "Ecuador", "Sudamérica", "País"},
+			            {"PRY", "Paraguay", "Sudamérica", "País"},
+			            {"PER", "Perú", "Sudamérica", "País"},
+			            {"URY", "Uruguay", "Sudamérica", "País"},
+			            {"MEX", "México", "México, Centroamérica y Caribe", "País"},
+			            {"CRI", "Costa Rica", "México, Centroamérica y Caribe", "País"},
+			            {"SLV", "El Salvador", "México, Centroamérica y Caribe", "País"},
+			            {"GTM", "Guatemala", "México, Centroamérica y Caribe", "País"},
+			            {"HND", "Honduras", "México, Centroamérica y Caribe", "País"},
+			            {"NIC", "Nicaragua", "México, Centroamérica y Caribe", "País"},
+			            {"PAN", "Panamá", "México, Centroamérica y Caribe", "País"},
+			            {"DOM", "República Dominicana", "México, Centroamérica y Caribe", "País"},
+			            {"LCN", "América Latina y el Caribe", "Agregado", "Agregado regional"}
+			        }
+			    )
+			in
+			    Fuente

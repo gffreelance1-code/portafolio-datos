@@ -1,0 +1,175 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "tabla",
+  "position": {
+    "x": 640,
+    "y": 80,
+    "z": 0,
+    "width": 620,
+    "height": 620
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Paises"
+                    }
+                  },
+                  "Property": "País"
+                }
+              },
+              "queryRef": "Paises.País",
+              "nativeQueryRef": "País"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Macro"
+                    }
+                  },
+                  "Property": "PIB per cápita PPA"
+                }
+              },
+              "queryRef": "Macro.PIB per cápita PPA",
+              "nativeQueryRef": "PIB per cápita PPA"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Macro"
+                    }
+                  },
+                  "Property": "Crecimiento PIB"
+                }
+              },
+              "queryRef": "Macro.Crecimiento PIB",
+              "nativeQueryRef": "Crecimiento PIB"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Macro"
+                    }
+                  },
+                  "Property": "Inflación (mediana)"
+                }
+              },
+              "queryRef": "Macro.Inflación (mediana)",
+              "nativeQueryRef": "Inflación (mediana)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Macro"
+                    }
+                  },
+                  "Property": "Desempleo"
+                }
+              },
+              "queryRef": "Macro.Desempleo",
+              "nativeQueryRef": "Desempleo"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Macro"
+                    }
+                  },
+                  "Property": "Exportaciones (% PIB)"
+                }
+              },
+              "queryRef": "Macro.Exportaciones (% PIB)",
+              "nativeQueryRef": "Exportaciones (% PIB)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Macro"
+                    }
+                  },
+                  "Property": "IED (% PIB)"
+                }
+              },
+              "queryRef": "Macro.IED (% PIB)",
+              "nativeQueryRef": "IED (% PIB)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Macro"
+                    }
+                  },
+                  "Property": "Cuenta corriente (% PIB)"
+                }
+              },
+              "queryRef": "Macro.Cuenta corriente (% PIB)",
+              "nativeQueryRef": "Cuenta corriente (% PIB)"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Macro"
+                  }
+                },
+                "Property": "PIB per cápita PPA"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Indicadores del año seleccionado'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

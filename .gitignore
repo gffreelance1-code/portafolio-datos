@@ -4,3 +4,8 @@ __pycache__/
 .env
 .ipynb_checkpoints/
 .DS_Store
+
+# Power BI: archivos locales que genera Desktop
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+*.abf

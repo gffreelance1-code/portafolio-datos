@@ -1,0 +1,38 @@
+table Clientes
+
+	column ClienteID
+		dataType: int64
+		isKey
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: ClienteID
+
+	column 'País principal'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: País principal
+
+	column 'Primera compra'
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		summarizeBy: none
+		sourceColumn: Primera compra
+
+	column 'Última compra'
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		summarizeBy: none
+		sourceColumn: Última compra
+
+	partition Clientes = m
+		mode: import
+		source =
+			let
+			    Origen = Table.SelectRows(Base, each [ClienteID] <> null),
+			    Agrupado = Table.Group(Origen, {"ClienteID"}, {
+			        {"País principal", each List.Mode([País]), type text},
+			        {"Primera compra", each List.Min(Table.SelectRows(_, (r) => r[Tipo] = "Venta")[Fecha]), type nullable date},
+			        {"Última compra", each List.Max(Table.SelectRows(_, (r) => r[Tipo] = "Venta")[Fecha]), type nullable date}
+			    })
+			in
+			    Agrupado

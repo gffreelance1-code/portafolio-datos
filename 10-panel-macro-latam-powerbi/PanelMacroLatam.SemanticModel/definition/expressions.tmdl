@@ -1,0 +1,2 @@
+expression CarpetaDatos = "C:\portafolio-datos\10-panel-macro-latam-powerbi\datos\" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	annotation PBI_ResultType = Text

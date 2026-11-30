@@ -1,0 +1,3 @@
+relationship macro_paises
+	fromColumn: Macro.ISO3
+	toColumn: Paises.ISO3

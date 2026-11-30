@@ -14,6 +14,7 @@ SCRIPTS = [
     "06-texto-resenas-clientes/analisis_texto.py",
     "07-calibracion-encuestas/calibracion.py",
     "08-elasticidad-descuentos-retail/elasticidad.py",
+    "verificar_powerbi.py",
 ]
 
 fallos = []

@@ -1,0 +1,113 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "dispersion",
+  "position": {
+    "x": 20,
+    "y": 80,
+    "z": 0,
+    "width": 600,
+    "height": 620
+  },
+  "visual": {
+    "visualType": "scatterChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Paises"
+                    }
+                  },
+                  "Property": "País"
+                }
+              },
+              "queryRef": "Paises.País",
+              "nativeQueryRef": "País"
+            }
+          ]
+        },
+        "X": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Macro"
+                    }
+                  },
+                  "Property": "PIB per cápita PPA"
+                }
+              },
+              "queryRef": "Macro.PIB per cápita PPA",
+              "nativeQueryRef": "PIB per cápita PPA"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Macro"
+                    }
+                  },
+                  "Property": "Crecimiento acumulado desde 2000"
+                }
+              },
+              "queryRef": "Macro.Crecimiento acumulado desde 2000",
+              "nativeQueryRef": "Crecimiento acumulado desde 2000"
+            }
+          ]
+        },
+        "Size": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Macro"
+                    }
+                  },
+                  "Property": "Población (millones)"
+                }
+              },
+              "queryRef": "Macro.Población (millones)",
+              "nativeQueryRef": "Población (millones)"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Ingreso por persona vs. crecimiento acumulado desde 2000'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

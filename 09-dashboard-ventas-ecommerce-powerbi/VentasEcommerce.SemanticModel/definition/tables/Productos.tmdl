@@ -1,0 +1,31 @@
+table Productos
+
+	column CodigoProducto
+		dataType: string
+		isKey
+		summarizeBy: none
+		sourceColumn: CodigoProducto
+
+	column Producto
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Producto
+
+	column 'Categoría'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Categoría
+
+	partition Productos = m
+		mode: import
+		source =
+			let
+			    Origen = Base,
+			    Conteo = Table.Group(Origen, {"CodigoProducto", "Descripcion", "Categoría"}, {{"n", each Table.RowCount(_), Int64.Type}}),
+			    ConNula = Table.AddColumn(Conteo, "SinDesc", each if [Descripcion] = null then 1 else 0, Int64.Type),
+			    Orden = Table.Buffer(Table.Sort(ConNula, {{"CodigoProducto", Order.Ascending}, {"SinDesc", Order.Ascending}, {"n", Order.Descending}})),
+			    Unicos = Table.Distinct(Orden, {"CodigoProducto"}),
+			    Producto = Table.AddColumn(Unicos, "Producto", each if [Descripcion] = null then "Sin descripción (" & [CodigoProducto] & ")" else Text.Proper([Descripcion]), type text),
+			    Columnas = Table.SelectColumns(Producto, {"CodigoProducto", "Producto", "Categoría"})
+			in
+			    Columnas

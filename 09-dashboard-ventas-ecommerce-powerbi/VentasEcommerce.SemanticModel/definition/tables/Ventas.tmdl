@@ -1,0 +1,149 @@
+table Ventas
+
+	measure 'Ventas netas' = SUM ( Ventas[Importe] )
+		formatString: "£"#,0
+		displayFolder: Ventas
+
+	measure 'Ventas brutas' = CALCULATE ( SUM ( Ventas[Importe] ), Ventas[Tipo] = "Venta" )
+		formatString: "£"#,0
+		displayFolder: Ventas
+
+	measure Devoluciones = - CALCULATE ( SUM ( Ventas[Importe] ), Ventas[Tipo] = "Devolución" )
+		formatString: "£"#,0
+		displayFolder: Ventas
+
+	measure '% devoluciones' = DIVIDE ( [Devoluciones], [Ventas brutas] )
+		formatString: 0.0%
+		displayFolder: Ventas
+
+	measure Pedidos = CALCULATE ( DISTINCTCOUNT ( Ventas[Factura] ), Ventas[Tipo] = "Venta" )
+		formatString: #,0
+		displayFolder: Ventas
+
+	measure 'Ticket promedio' = DIVIDE ( [Ventas brutas], [Pedidos] )
+		formatString: "£"#,0
+		displayFolder: Ventas
+
+	measure 'Unidades vendidas' = CALCULATE ( SUM ( Ventas[Cantidad] ), Ventas[Tipo] = "Venta" )
+		formatString: #,0
+		displayFolder: Ventas
+
+	measure 'Ventas productos' = CALCULATE ( [Ventas netas], Productos[Categoría] = "Producto" )
+		formatString: "£"#,0
+		displayFolder: Productos
+
+	measure 'Devoluciones productos' = CALCULATE ( [Devoluciones], Productos[Categoría] = "Producto" )
+		formatString: "£"#,0
+		displayFolder: Productos
+
+	measure 'Productos vendidos' = CALCULATE ( DISTINCTCOUNT ( Ventas[CodigoProducto] ), Ventas[Tipo] = "Venta", Productos[Categoría] = "Producto" )
+		formatString: #,0
+		displayFolder: Productos
+
+	measure 'Ventas netas (promedio 3 meses)' =
+			VAR fin = MAX ( Calendario[Fecha] )
+			VAR ventas3m = CALCULATE ( [Ventas netas], DATESINPERIOD ( Calendario[Fecha], fin, -3, MONTH ) )
+			VAR meses = CALCULATE ( DISTINCTCOUNT ( Calendario[MesOrden] ), DATESINPERIOD ( Calendario[Fecha], fin, -3, MONTH ) )
+			RETURN
+			    DIVIDE ( ventas3m, meses )
+		formatString: "£"#,0
+		displayFolder: Ventas
+
+	measure Clientes = CALCULATE ( DISTINCTCOUNT ( Ventas[ClienteID] ), Ventas[Tipo] = "Venta", NOT ISBLANK ( Ventas[ClienteID] ) )
+		formatString: #,0
+		displayFolder: Clientes
+
+	measure 'Clientes nuevos' =
+			VAR inicio = MIN ( Calendario[Fecha] )
+			VAR fin = MAX ( Calendario[Fecha] )
+			VAR clientesPeriodo =
+			    CALCULATETABLE ( VALUES ( Ventas[ClienteID] ), Ventas[Tipo] = "Venta" )
+			RETURN
+			    CALCULATE (
+			        COUNTROWS ( Clientes ),
+			        TREATAS ( clientesPeriodo, Clientes[ClienteID] ),
+			        Clientes[Primera compra] >= inicio,
+			        Clientes[Primera compra] <= fin
+			    ) + 0
+		formatString: #,0
+		displayFolder: Clientes
+
+	measure 'Clientes recurrentes' = [Clientes] - [Clientes nuevos]
+		formatString: #,0
+		displayFolder: Clientes
+
+	measure '% clientes recurrentes' = DIVIDE ( [Clientes recurrentes], [Clientes] )
+		formatString: 0.0%
+		displayFolder: Clientes
+
+	measure 'Ventas por cliente' = DIVIDE ( CALCULATE ( [Ventas brutas], NOT ISBLANK ( Ventas[ClienteID] ) ), [Clientes] )
+		formatString: "£"#,0
+		displayFolder: Clientes
+
+	column Factura
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Factura
+
+	column CodigoProducto
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: CodigoProducto
+
+	column Cantidad
+		dataType: int64
+		formatString: #,0
+		summarizeBy: sum
+		sourceColumn: Cantidad
+
+	column 'Precio unitario'
+		dataType: double
+		formatString: "£"#,0.00
+		summarizeBy: none
+		sourceColumn: Precio unitario
+
+	column ClienteID
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: ClienteID
+
+	column 'País'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: País
+
+	column Tipo
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Tipo
+
+	column Importe
+		dataType: double
+		formatString: "£"#,0.00
+		summarizeBy: sum
+		sourceColumn: Importe
+
+	column Fecha
+		dataType: dateTime
+		isHidden
+		formatString: dd/MM/yyyy
+		summarizeBy: none
+		sourceColumn: Fecha
+
+	column Hora
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Hora
+
+	partition Ventas = m
+		mode: import
+		source =
+			let
+			    Origen = Base,
+			    Columnas = Table.SelectColumns(Origen, {"Factura", "CodigoProducto", "Cantidad", "Precio unitario", "ClienteID", "País", "Tipo", "Importe", "Fecha", "Hora"})
+			in
+			    Columnas
