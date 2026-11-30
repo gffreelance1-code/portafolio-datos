@@ -19,6 +19,7 @@ Ayudo a empresas a convertir sus datos en decisiones: análisis estadístico, da
 | 8 | [¿Conviene hacer descuentos?](08-elasticidad-descuentos-retail/) | Elasticidad precio con efectos fijos en 172 tiendas: ningún descuento se paga; el análisis ingenuo decía lo contrario. | Python · econometría · pricing |
 | 9 | [Centro de inteligencia comercial](09-dashboard-ventas-ecommerce-powerbi/) | 534 mil ventas en 4 páginas: KPI vs. mes anterior, segmentación RFM, retención por cohortes, Pareto ABC, canasta de mercado y simulador de devoluciones. | Power BI · DAX avanzado · Power Query · Python |
 | 10 | [Panel macroeconómico de Latinoamérica](10-panel-macro-latam-powerbi/) | 17 países y 9 indicadores del Banco Mundial (2000–2024), con burbujas animadas, agregados bien ponderados y comparador con minigráficos. | Power BI · DAX · API Banco Mundial |
+| 11 | [Agente analista de ventas con IA](11-agente-ventas-ia/) | Agente que responde preguntas de negocio en español con un modelo de IA local (Ollama) que llama a herramientas de pandas: las cifras salen de herramientas, explica cómo calculó y se evalúa contra respuestas conocidas (8 de 10 aciertos, con sus errores documentados). | Python · Ollama · Agentes de IA · pandas |
 
 <p align="center">
   <img src="02-dashboard-taxis-nyc/captura.png" width="85%" alt="Dashboard de taxis de Nueva York">
