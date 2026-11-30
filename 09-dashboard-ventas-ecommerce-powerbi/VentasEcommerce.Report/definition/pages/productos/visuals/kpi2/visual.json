@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "kpi2",
   "position": {
-    "x": 645.0,
-    "y": 80,
+    "x": 644.0,
+    "y": 72,
     "z": 0,
-    "width": 302.5,
-    "height": 100
+    "width": 306.0,
+    "height": 90
   },
   "visual": {
     "visualType": "card",
@@ -22,15 +22,30 @@
                       "Entity": "Ventas"
                     }
                   },
-                  "Property": "Devoluciones"
+                  "Property": "% ventas clase A"
                 }
               },
-              "queryRef": "Ventas.Devoluciones",
-              "nativeQueryRef": "Devoluciones"
+              "queryRef": "Ventas.% ventas clase A",
+              "nativeQueryRef": "% ventas clase A"
             }
           ]
         }
       }
+    },
+    "objects": {
+      "labels": [
+        {
+          "properties": {
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "1L"
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "drillFilterOtherVisuals": true
   }

@@ -16,6 +16,11 @@ table Productos
 		summarizeBy: none
 		sourceColumn: Categoría
 
+	column 'Clase ABC'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Clase ABC
+
 	partition Productos = m
 		mode: import
 		source =
@@ -26,6 +31,22 @@ table Productos
 			    Orden = Table.Buffer(Table.Sort(ConNula, {{"CodigoProducto", Order.Ascending}, {"SinDesc", Order.Ascending}, {"n", Order.Descending}})),
 			    Unicos = Table.Distinct(Orden, {"CodigoProducto"}),
 			    Producto = Table.AddColumn(Unicos, "Producto", each if [Descripcion] = null then "Sin descripción (" & [CodigoProducto] & ")" else Text.Proper([Descripcion]), type text),
-			    Columnas = Table.SelectColumns(Producto, {"CodigoProducto", "Producto", "Categoría"})
+			    Base1 = Table.SelectColumns(Producto, {"CodigoProducto", "Producto", "Categoría"}),
+			    VentasProd = Table.Group(Table.SelectRows(Origen, each [Categoría] = "Producto"), {"CodigoProducto"}, {{"VN", each List.Sum([Importe]), type number}}),
+			    Unido = Table.NestedJoin(Base1, {"CodigoProducto"}, VentasProd, {"CodigoProducto"}, "V", JoinKind.LeftOuter),
+			    Expandido = Table.ExpandTableColumn(Unido, "V", {"VN"}),
+			    SinNulos = Table.ReplaceValue(Expandido, null, 0, Replacer.ReplaceValue, {"VN"}),
+			    Ordenado = Table.Buffer(Table.Sort(SinNulos, {{"VN", Order.Descending}})),
+			    Lista = List.Buffer(Ordenado[VN]),
+			    Total = List.Sum(List.Select(Lista, each _ > 0)),
+			    Acumulada = List.Generate(() => [i = 0, s = Lista{0}], each [i] < List.Count(Lista), each [i = [i] + 1, s = [s] + Lista{[i] + 1}], each [s]),
+			    ConAcum = Table.FromColumns(Table.ToColumns(Ordenado) & {Acumulada}, Table.ColumnNames(Ordenado) & {"Acum"}),
+			    Clase = Table.AddColumn(ConAcum, "Clase ABC", each
+			        if [Categoría] <> "Producto" then "Cargo/ajuste"
+			        else if [VN] <= 0 then "C"
+			        else if ([Acum] - [VN]) / Total < 0.8 then "A"
+			        else if ([Acum] - [VN]) / Total < 0.95 then "B"
+			        else "C", type text),
+			    Columnas = Table.SelectColumns(Clase, {"CodigoProducto", "Producto", "Categoría", "Clase ABC"})
 			in
 			    Columnas

@@ -10,11 +10,11 @@ table Ventas
 
 	measure Devoluciones = - CALCULATE ( SUM ( Ventas[Importe] ), Ventas[Tipo] = "Devolución" )
 		formatString: "£"#,0
-		displayFolder: Ventas
+		displayFolder: Devoluciones
 
 	measure '% devoluciones' = DIVIDE ( [Devoluciones], [Ventas brutas] )
 		formatString: 0.0%
-		displayFolder: Ventas
+		displayFolder: Devoluciones
 
 	measure Pedidos = CALCULATE ( DISTINCTCOUNT ( Ventas[Factura] ), Ventas[Tipo] = "Venta" )
 		formatString: #,0
@@ -28,6 +28,41 @@ table Ventas
 		formatString: #,0
 		displayFolder: Ventas
 
+	measure 'Ventas netas (promedio 3 meses)' =
+			VAR fin = MAX ( Calendario[Fecha] )
+			VAR ventas3m = CALCULATE ( [Ventas netas], DATESINPERIOD ( Calendario[Fecha], fin, -3, MONTH ) )
+			VAR meses = CALCULATE ( DISTINCTCOUNT ( Calendario[MesOrden] ), DATESINPERIOD ( Calendario[Fecha], fin, -3, MONTH ) )
+			RETURN
+			    DIVIDE ( ventas3m, meses )
+		formatString: "£"#,0
+		displayFolder: Ventas
+
+	measure 'Ventas netas mes anterior' = CALCULATE ( [Ventas netas], DATEADD ( Calendario[Fecha], -1, MONTH ) )
+		formatString: "£"#,0
+		displayFolder: Comparación
+
+	measure 'Pedidos mes anterior' = CALCULATE ( [Pedidos], DATEADD ( Calendario[Fecha], -1, MONTH ) )
+		formatString: #,0
+		displayFolder: Comparación
+
+	measure 'Clientes mes anterior' = CALCULATE ( [Clientes], DATEADD ( Calendario[Fecha], -1, MONTH ) )
+		formatString: #,0
+		displayFolder: Comparación
+
+	measure 'Ticket promedio mes anterior' = CALCULATE ( [Ticket promedio], DATEADD ( Calendario[Fecha], -1, MONTH ) )
+		formatString: "£"#,0
+		displayFolder: Comparación
+
+	measure 'Resumen del período' =
+			VAR mejor = TOPN ( 1, VALUES ( Calendario[Mes] ), [Ventas netas] )
+			VAR mejorMes = MAXX ( mejor, Calendario[Mes] )
+			RETURN
+			    "Período: " & FORMAT ( [Ventas netas] / 1000000, "£#,0.00" ) & " M en ventas netas  ·  "
+			        & FORMAT ( [Pedidos], "#,0" ) & " pedidos  ·  "
+			        & FORMAT ( [Clientes], "#,0" ) & " clientes identificados  ·  "
+			        & FORMAT ( [% devoluciones], "0.0%" ) & " devuelto  ·  mejor mes: " & mejorMes
+		displayFolder: Textos
+
 	measure 'Ventas productos' = CALCULATE ( [Ventas netas], Productos[Categoría] = "Producto" )
 		formatString: "£"#,0
 		displayFolder: Productos
@@ -40,14 +75,25 @@ table Ventas
 		formatString: #,0
 		displayFolder: Productos
 
-	measure 'Ventas netas (promedio 3 meses)' =
-			VAR fin = MAX ( Calendario[Fecha] )
-			VAR ventas3m = CALCULATE ( [Ventas netas], DATESINPERIOD ( Calendario[Fecha], fin, -3, MONTH ) )
-			VAR meses = CALCULATE ( DISTINCTCOUNT ( Calendario[MesOrden] ), DATESINPERIOD ( Calendario[Fecha], fin, -3, MONTH ) )
-			RETURN
-			    DIVIDE ( ventas3m, meses )
-		formatString: "£"#,0
-		displayFolder: Ventas
+	measure '% de productos' =
+			DIVIDE (
+			    CALCULATE ( COUNTROWS ( Productos ), Productos[Categoría] = "Producto" ),
+			    CALCULATE ( COUNTROWS ( Productos ), Productos[Categoría] = "Producto", REMOVEFILTERS ( Productos[Clase ABC] ) )
+			)
+		formatString: 0.0%
+		displayFolder: Productos
+
+	measure '% de ventas' = DIVIDE ( [Ventas productos], CALCULATE ( [Ventas productos], REMOVEFILTERS ( Productos[Clase ABC] ) ) )
+		formatString: 0.0%
+		displayFolder: Productos
+
+	measure 'Productos clase A' = CALCULATE ( COUNTROWS ( Productos ), Productos[Clase ABC] = "A" )
+		formatString: #,0
+		displayFolder: Productos
+
+	measure '% ventas clase A' = CALCULATE ( [% de ventas], Productos[Clase ABC] = "A" )
+		formatString: 0.0%
+		displayFolder: Productos
 
 	measure Clientes = CALCULATE ( DISTINCTCOUNT ( Ventas[ClienteID] ), Ventas[Tipo] = "Venta", NOT ISBLANK ( Ventas[ClienteID] ) )
 		formatString: #,0
@@ -72,13 +118,82 @@ table Ventas
 		formatString: #,0
 		displayFolder: Clientes
 
-	measure '% clientes recurrentes' = DIVIDE ( [Clientes recurrentes], [Clientes] )
+	measure '% clientes con recompra' =
+			VAR clientes =
+			    CALCULATETABLE ( VALUES ( Ventas[ClienteID] ), Ventas[Tipo] = "Venta", NOT ISBLANK ( Ventas[ClienteID] ) )
+			VAR conRecompra =
+			    FILTER ( clientes, CALCULATE ( DISTINCTCOUNT ( Ventas[Factura] ), Ventas[Tipo] = "Venta" ) >= 2 )
+			RETURN
+			    DIVIDE ( COUNTROWS ( conRecompra ), [Clientes] )
 		formatString: 0.0%
+		displayFolder: Clientes
+
+	measure 'Pedidos por cliente' = DIVIDE ( CALCULATE ( [Pedidos], NOT ISBLANK ( Ventas[ClienteID] ) ), [Clientes] )
+		formatString: #,0.0
 		displayFolder: Clientes
 
 	measure 'Ventas por cliente' = DIVIDE ( CALCULATE ( [Ventas brutas], NOT ISBLANK ( Ventas[ClienteID] ) ), [Clientes] )
 		formatString: "£"#,0
 		displayFolder: Clientes
+
+	measure 'Retención' = DIVIDE ( [Clientes], CALCULATE ( [Clientes], Ventas[Mes de vida] = 0 ) )
+		formatString: 0%
+		displayFolder: Clientes
+
+	measure '% de clientes' = DIVIDE ( [Clientes], CALCULATE ( [Clientes], REMOVEFILTERS ( Clientes[Segmento] ) ) )
+		formatString: 0.0%
+		displayFolder: Clientes
+
+	measure '% de ventas netas' = DIVIDE ( [Ventas netas], CALCULATE ( [Ventas netas], REMOVEFILTERS ( Clientes[Segmento] ), NOT ISBLANK ( Ventas[ClienteID] ) ) )
+		formatString: 0.0%
+		displayFolder: Clientes
+
+	measure 'Recencia promedio (días)' = AVERAGE ( Clientes[Recencia (días)] )
+		formatString: #,0
+		displayFolder: Clientes
+
+	measure 'Pedidos promedio' = AVERAGE ( Clientes[Frecuencia] )
+		formatString: #,0.0
+		displayFolder: Clientes
+
+	measure 'Tendencia mensual' =
+			VAR datos =
+			    ADDCOLUMNS ( VALUES ( Calendario[MesOrden] ), "@v", COALESCE ( [Ventas netas], 0 ) )
+			VAR n = COUNTROWS ( datos )
+			VAR vmin = MINX ( datos, [@v] )
+			VAR vmax = MAXX ( datos, [@v] )
+			VAR rango = IF ( vmax = vmin, 1, vmax - vmin )
+			VAR conIndice =
+			    ADDCOLUMNS ( datos, "@i", RANKX ( datos, Calendario[MesOrden], , ASC ) )
+			VAR lineaRef = ""
+			VAR puntos =
+			    CONCATENATEX (
+			        conIndice,
+			        FORMAT ( ( [@i] - 1 ) * 100 / MAX ( n - 1, 1 ), "0.0", "en-US" ) & ","
+			            & FORMAT ( 28 - ( [@v] - vmin ) * 26 / rango, "0.0", "en-US" ),
+			        " ", Calendario[MesOrden], ASC
+			    )
+			RETURN
+			    "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 30' preserveAspectRatio='none'>"
+			        & lineaRef & "<polyline fill='none' stroke='%23257DE0' stroke-width='2' points='" & puntos & "'/></svg>"
+		displayFolder: Clientes
+		dataCategory: ImageUrl
+
+	measure '% devoluciones sin atípicos' = CALCULATE ( [% devoluciones], Ventas[Pedido atípico] = "No" )
+		formatString: 0.0%
+		displayFolder: Devoluciones
+
+	measure 'Reducción seleccionada' = SELECTEDVALUE ( 'Simulador devoluciones'[Reducción de devoluciones], 0 )
+		formatString: 0%
+		displayFolder: Simulación
+
+	measure 'Ganancia por menos devoluciones' = [Devoluciones] * [Reducción seleccionada]
+		formatString: "£"#,0
+		displayFolder: Simulación
+
+	measure 'Ventas netas simuladas' = [Ventas netas] + [Ganancia por menos devoluciones]
+		formatString: "£"#,0
+		displayFolder: Simulación
 
 	column Factura
 		dataType: string
@@ -139,11 +254,42 @@ table Ventas
 		summarizeBy: none
 		sourceColumn: Hora
 
+	column 'Mes de vida'
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Mes de vida
+
+	column Concepto
+		dataType: string
+		sortByColumn: ConceptoOrden
+		summarizeBy: none
+		sourceColumn: Concepto
+
+	column ConceptoOrden
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: ConceptoOrden
+
+	column 'Pedido atípico'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Pedido atípico
+
 	partition Ventas = m
 		mode: import
 		source =
 			let
 			    Origen = Base,
-			    Columnas = Table.SelectColumns(Origen, {"Factura", "CodigoProducto", "Cantidad", "Precio unitario", "ClienteID", "País", "Tipo", "Importe", "Fecha", "Hora"})
+			    Primera = Table.Group(Table.SelectRows(Origen, each [ClienteID] <> null and [Tipo] = "Venta"), {"ClienteID"}, {{"Primera", each List.Min([Fecha]), type date}}),
+			    Unido = Table.NestedJoin(Origen, {"ClienteID"}, Primera, {"ClienteID"}, "P", JoinKind.LeftOuter),
+			    Expandido = Table.ExpandTableColumn(Unido, "P", {"Primera"}),
+			    MesVida = Table.AddColumn(Expandido, "Mes de vida", each if [Primera] = null then null else (Date.Year([Fecha]) - Date.Year([Primera])) * 12 + Date.Month([Fecha]) - Date.Month([Primera]), Int64.Type),
+			    Concepto = Table.AddColumn(MesVida, "Concepto", each if [Tipo] = "Devolución" then "Devoluciones" else if [Categoría] = "Producto" then "Ventas de productos" else "Envíos y otros cargos", type text),
+			    ConceptoOrden = Table.AddColumn(Concepto, "ConceptoOrden", each if [Concepto] = "Ventas de productos" then 1 else if [Concepto] = "Envíos y otros cargos" then 2 else 3, Int64.Type),
+			    Atipico = Table.AddColumn(ConceptoOrden, "Pedido atípico", each if Number.Abs([Cantidad]) >= 10000 then "Sí" else "No", type text),
+			    Columnas = Table.SelectColumns(Atipico, {"Factura", "CodigoProducto", "Cantidad", "Precio unitario", "ClienteID", "País", "Tipo", "Importe", "Fecha", "Hora", "Mes de vida", "Concepto", "ConceptoOrden", "Pedido atípico"})
 			in
 			    Columnas

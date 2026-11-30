@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "ventasMes",
   "position": {
-    "x": 20,
-    "y": 200,
+    "x": 16,
+    "y": 242,
     "z": 0,
-    "width": 820,
-    "height": 250
+    "width": 760,
+    "height": 230
   },
   "visual": {
     "visualType": "lineChart",
@@ -78,7 +78,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Ventas netas por mes y promedio móvil de 3 meses'"
+                  "Value": "'Ventas netas por mes y promedio móvil de 3 meses (* mes parcial)'"
                 }
               }
             }

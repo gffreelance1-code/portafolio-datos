@@ -6,11 +6,12 @@
 
 ## Qué muestra
 
-El informe tiene **3 páginas**:
+El informe tiene **4 páginas con navegación por botones** y usa un tema propio:
 
-1. **Panorama:** indicadores clave del año elegido (PIB total, crecimiento, inflación, desempleo y PIB per cápita) y rankings por país de ingreso, inflación y desempleo.
+1. **Panorama:** indicadores clave del año elegido (PIB total, crecimiento, inflación, desempleo y PIB per cápita) y rankings por país, coloreados por subregión.
 2. **Evolución 2000–2024:** crecimiento del PIB y desempleo de los países seleccionados, comparados con el promedio de América Latina y el Caribe.
-3. **Comparador de países:** un gráfico de dispersión de ingreso por persona frente al crecimiento acumulado desde 2000 (el tamaño de cada punto es la población) y una tabla con 7 indicadores por país.
+3. **Animación 2000–2024:** un **gráfico de burbujas animado** al estilo Gapminder. Se pulsa ▶ y cada país se mueve año a año según su ingreso por persona y su crecimiento acumulado desde 2000. El tamaño de la burbuja es la población y el color, la subregión.
+4. **Comparador de países:** una tabla con 7 indicadores del año elegido, mapa de calor por ingreso y un **minigráfico SVG generado con DAX** con el crecimiento del PIB de 2000 a 2024 de cada país.
 
 ## Hallazgos principales (2024)
 

@@ -3,6 +3,7 @@
   "pageOrder": [
     "panorama",
     "evolucion",
+    "burbujas",
     "comparador"
   ],
   "activePageName": "panorama"

@@ -1,0 +1,52 @@
+table Canasta
+
+	column 'Producto A'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Producto A
+
+	column 'Producto B'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Producto B
+
+	column 'Pedidos juntos'
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: Pedidos juntos
+
+	column Soporte
+		dataType: double
+		formatString: 0.00%
+		summarizeBy: none
+		sourceColumn: Soporte
+
+	column 'Lleva B si lleva A'
+		dataType: double
+		formatString: 0%
+		summarizeBy: none
+		sourceColumn: Lleva B si lleva A
+
+	column 'Lleva A si lleva B'
+		dataType: double
+		formatString: 0%
+		summarizeBy: none
+		sourceColumn: Lleva A si lleva B
+
+	column Lift
+		dataType: double
+		formatString: #,0.0
+		summarizeBy: none
+		sourceColumn: Lift
+
+	partition Canasta = m
+		mode: import
+		source =
+			let
+			    Origen = Csv.Document(File.Contents(CarpetaDatos & "pares_productos.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+			    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+			    Tipos = Table.TransformColumnTypes(Encabezados, {{"pedidos_juntos", Int64.Type}, {"soporte", type number}, {"confianza_a_b", type number}, {"confianza_b_a", type number}, {"lift", type number}}, "en-US"),
+			    Renombrado = Table.RenameColumns(Tipos, {{"producto_a", "Producto A"}, {"producto_b", "Producto B"}, {"pedidos_juntos", "Pedidos juntos"}, {"soporte", "Soporte"}, {"confianza_a_b", "Lleva B si lleva A"}, {"confianza_b_a", "Lleva A si lleva B"}, {"lift", "Lift"}})
+			in
+			    Renombrado

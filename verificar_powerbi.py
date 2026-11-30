@@ -119,6 +119,8 @@ def verificar(pbip: Path) -> None:
         elif c not in cols[t] and c not in meds[t]:
             errores.append(f"{pbip.name}: DAX usa {t}[{c}], que no existe")
     for m in re.finditer(r"\[([^\]]+)\]", re.sub(ref_tabla, "", dax)):
+        if m.group(1).startswith("@") or m.group(1) == "Value":
+            continue  # columnas de tablas virtuales (ADDCOLUMNS "@x", GENERATESERIES [Value])
         if m.group(1) not in todas_medidas:
             errores.append(f"{pbip.name}: DAX usa la medida [{m.group(1)}], que no existe")
 

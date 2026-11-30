@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "kpi1",
   "position": {
-    "x": 270.0,
-    "y": 80,
+    "x": 267.2,
+    "y": 72,
     "z": 0,
-    "width": 240.0,
-    "height": 100
+    "width": 243.2,
+    "height": 96
   },
   "visual": {
     "visualType": "card",
@@ -31,6 +31,28 @@
           ]
         }
       }
+    },
+    "objects": {
+      "labels": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1.0D"
+                }
+              }
+            },
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "1L"
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "drillFilterOtherVisuals": true
   }

@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "pibpc",
   "position": {
-    "x": 20,
-    "y": 200,
+    "x": 16,
+    "y": 176,
     "z": 0,
-    "width": 610,
-    "height": 500
+    "width": 616,
+    "height": 536
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -27,6 +27,24 @@
               },
               "queryRef": "Paises.País",
               "nativeQueryRef": "País"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Paises"
+                    }
+                  },
+                  "Property": "Subregión"
+                }
+              },
+              "queryRef": "Paises.Subregión",
+              "nativeQueryRef": "Subregión"
             }
           ]
         },

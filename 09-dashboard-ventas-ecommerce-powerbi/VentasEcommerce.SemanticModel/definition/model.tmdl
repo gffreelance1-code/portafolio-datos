@@ -9,3 +9,5 @@ ref table Ventas
 ref table Productos
 ref table Clientes
 ref table Calendario
+ref table Canasta
+ref table 'Simulador devoluciones'

@@ -27,6 +27,11 @@ table Calendario
 		summarizeBy: none
 		sourceColumn: Mes
 
+	column 'Mes completo'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Mes completo
+
 	column DiaOrden
 		dataType: int64
 		isHidden
@@ -52,8 +57,9 @@ table Calendario
 			    Dias = {"Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"},
 			    Anio = Table.AddColumn(Tabla, "Año", each Date.Year([Fecha]), Int64.Type),
 			    MesOrden = Table.AddColumn(Anio, "MesOrden", each Date.Year([Fecha]) * 100 + Date.Month([Fecha]), Int64.Type),
-			    Mes = Table.AddColumn(MesOrden, "Mes", each Meses{Date.Month([Fecha]) - 1} & " " & Text.From(Date.Year([Fecha])) & (if [MesOrden] = 201112 then " (parcial)" else ""), type text),
-			    DiaOrden = Table.AddColumn(Mes, "DiaOrden", each Date.DayOfWeek([Fecha], Day.Monday) + 1, Int64.Type),
+			    Mes = Table.AddColumn(MesOrden, "Mes", each Meses{Date.Month([Fecha]) - 1} & " " & Text.End(Text.From(Date.Year([Fecha])), 2) & (if [MesOrden] = 201112 then "*" else ""), type text),
+			    Completo = Table.AddColumn(Mes, "Mes completo", each if [MesOrden] = 201112 then "No" else "Sí", type text),
+			    DiaOrden = Table.AddColumn(Completo, "DiaOrden", each Date.DayOfWeek([Fecha], Day.Monday) + 1, Int64.Type),
 			    Dia = Table.AddColumn(DiaOrden, "Día", each Dias{[DiaOrden] - 1}, type text)
 			in
 			    Dia

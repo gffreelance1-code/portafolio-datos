@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "filtroPais",
   "position": {
-    "x": 960,
-    "y": 16,
-    "z": 0,
-    "width": 300,
-    "height": 56
+    "x": 1066,
+    "y": 8,
+    "z": 10,
+    "width": 198,
+    "height": 48
   },
   "visual": {
     "visualType": "slicer",

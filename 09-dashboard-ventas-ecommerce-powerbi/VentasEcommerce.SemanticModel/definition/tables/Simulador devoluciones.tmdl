@@ -1,0 +1,11 @@
+table 'Simulador devoluciones'
+
+	column 'Reducción de devoluciones'
+		dataType: double
+		formatString: 0%
+		summarizeBy: none
+		sourceColumn: [Reducción de devoluciones]
+
+	partition 'Simulador devoluciones' = calculated
+		mode: import
+		source = SELECTCOLUMNS ( GENERATESERIES ( 0, 0.5, 0.05 ), "Reducción de devoluciones", [Value] )

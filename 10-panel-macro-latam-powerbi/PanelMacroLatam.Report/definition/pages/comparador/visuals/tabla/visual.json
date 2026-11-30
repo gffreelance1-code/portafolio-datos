@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "tabla",
   "position": {
-    "x": 640,
-    "y": 80,
+    "x": 16,
+    "y": 72,
     "z": 0,
-    "width": 620,
-    "height": 620
+    "width": 1248,
+    "height": 640
   },
   "visual": {
     "visualType": "tableEx",
@@ -125,6 +125,20 @@
               },
               "queryRef": "Macro.Cuenta corriente (% PIB)",
               "nativeQueryRef": "Cuenta corriente (% PIB)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Macro"
+                    }
+                  },
+                  "Property": "Crecimiento 2000-2024 (tendencia)"
+                }
+              },
+              "queryRef": "Macro.Crecimiento 2000-2024 (tendencia)",
+              "nativeQueryRef": "Crecimiento 2000-2024 (tendencia)"
             }
           ]
         }
@@ -148,6 +162,69 @@
         "isDefaultSort": true
       }
     },
+    "objects": {
+      "values": [
+        {
+          "properties": {
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "FillRule": {
+                      "Input": {
+                        "Measure": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Macro"
+                            }
+                          },
+                          "Property": "PIB per cápita PPA"
+                        }
+                      },
+                      "FillRule": {
+                        "linearGradient2": {
+                          "min": {
+                            "color": {
+                              "Literal": {
+                                "Value": "'#FFFFFF'"
+                              }
+                            }
+                          },
+                          "max": {
+                            "color": {
+                              "Literal": {
+                                "Value": "'#9DC8F7'"
+                              }
+                            }
+                          },
+                          "nullColoringStrategy": {
+                            "strategy": {
+                              "Literal": {
+                                "Value": "'asZero'"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
+            "metadata": "Macro.PIB per cápita PPA"
+          }
+        }
+      ]
+    },
     "visualContainerObjects": {
       "title": [
         {
@@ -162,7 +239,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Indicadores del año seleccionado'"
+                  "Value": "'Indicadores por país'"
                 }
               }
             }
@@ -171,5 +248,62 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "soloPaisesC",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Paises"
+              }
+            },
+            "Property": "Tipo"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "t",
+              "Entity": "Paises",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "t"
+                          }
+                        },
+                        "Property": "Tipo"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'País'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
   }
 }

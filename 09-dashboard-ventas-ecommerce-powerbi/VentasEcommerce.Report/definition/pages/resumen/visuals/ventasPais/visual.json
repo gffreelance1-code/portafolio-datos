@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "ventasPais",
   "position": {
-    "x": 860,
-    "y": 200,
+    "x": 784,
+    "y": 480,
     "z": 0,
-    "width": 400,
-    "height": 500
+    "width": 480,
+    "height": 232
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -82,7 +82,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Top 10 países por ventas netas'"
+                  "Value": "'Top 8 países por ventas netas'"
                 }
               }
             }
@@ -95,7 +95,7 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "top10Pais",
+        "name": "top8Pais",
         "field": {
           "Column": {
             "Expression": {
@@ -156,7 +156,7 @@
                         }
                       }
                     ],
-                    "Top": 10
+                    "Top": 8
                   }
                 }
               },

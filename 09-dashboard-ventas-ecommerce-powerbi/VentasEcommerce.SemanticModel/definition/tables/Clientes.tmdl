@@ -24,15 +24,106 @@ table Clientes
 		summarizeBy: none
 		sourceColumn: Última compra
 
+	column Frecuencia
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Frecuencia
+
+	column Monetario
+		dataType: double
+		formatString: "£"#,0
+		summarizeBy: none
+		sourceColumn: Monetario
+
+	column 'Recencia (días)'
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Recencia (días)
+
+	column R
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: R
+
+	column F
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: F
+
+	column M
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: M
+
+	column Segmento
+		dataType: string
+		sortByColumn: SegmentoOrden
+		summarizeBy: none
+		sourceColumn: Segmento
+
+	column SegmentoOrden
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: SegmentoOrden
+
+	column Cohorte
+		dataType: string
+		sortByColumn: CohorteOrden
+		summarizeBy: none
+		sourceColumn: Cohorte
+
+	column CohorteOrden
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: CohorteOrden
+
 	partition Clientes = m
 		mode: import
 		source =
 			let
 			    Origen = Table.SelectRows(Base, each [ClienteID] <> null),
+			    FechaCorte = #date(2011, 12, 10),
 			    Agrupado = Table.Group(Origen, {"ClienteID"}, {
 			        {"País principal", each List.Mode([País]), type text},
 			        {"Primera compra", each List.Min(Table.SelectRows(_, (r) => r[Tipo] = "Venta")[Fecha]), type nullable date},
-			        {"Última compra", each List.Max(Table.SelectRows(_, (r) => r[Tipo] = "Venta")[Fecha]), type nullable date}
-			    })
+			        {"Última compra", each List.Max(Table.SelectRows(_, (r) => r[Tipo] = "Venta")[Fecha]), type nullable date},
+			        {"Frecuencia", each List.Count(List.Distinct(Table.SelectRows(_, (r) => r[Tipo] = "Venta")[Factura])), Int64.Type},
+			        {"Monetario", each List.Sum([Importe]), type number}
+			    }),
+			    Recencia = Table.AddColumn(Agrupado, "Recencia (días)", each if [Última compra] = null then null else Duration.Days(FechaCorte - [Última compra]), Int64.Type),
+			    Compradores = Table.Buffer(Table.SelectRows(Recencia, each [Primera compra] <> null)),
+			    N = Table.RowCount(Compradores),
+			    Puntaje = (t as table, columna as text, ascendente as logical, nombre as text) as table =>
+			        let
+			            Ordenada = Table.Buffer(Table.Sort(t, {{columna, if ascendente then Order.Ascending else Order.Descending}})),
+			            ConIndice = Table.AddIndexColumn(Ordenada, "__i", 0, 1, Int64.Type),
+			            ConPuntaje = Table.AddColumn(ConIndice, nombre, each Number.IntegerDivide([__i] * 5, N) + 1, Int64.Type)
+			        in
+			            Table.RemoveColumns(ConPuntaje, {"__i"}),
+			    ConR = Puntaje(Compradores, "Recencia (días)", false, "R"),
+			    ConF = Puntaje(ConR, "Frecuencia", true, "F"),
+			    ConM = Puntaje(ConF, "Monetario", true, "M"),
+			    Segmentado = Table.AddColumn(ConM, "Segmento", each
+			        if [R] >= 4 and [F] >= 4 then "Campeones"
+			        else if [R] >= 3 and [F] >= 3 then "Leales"
+			        else if [R] >= 4 then "Nuevos y prometedores"
+			        else if [R] <= 2 and [F] >= 3 then "En riesgo"
+			        else if [R] <= 2 and [F] <= 2 then "Hibernando"
+			        else "Necesitan atención", type text),
+			    SoloDevoluciones = Table.AddColumn(Table.SelectRows(Recencia, each [Primera compra] = null), "Segmento", each "Solo devoluciones", type text),
+			    Todos = Table.Combine({Segmentado, SoloDevoluciones}),
+			    Orden = Table.AddColumn(Todos, "SegmentoOrden", each List.PositionOf({"Campeones", "Leales", "Nuevos y prometedores", "Necesitan atención", "En riesgo", "Hibernando", "Solo devoluciones"}, [Segmento]) + 1, Int64.Type),
+			    Cohorte = Table.AddColumn(Orden, "Cohorte", each if [Primera compra] = null then null else Text.From(Date.Year([Primera compra])) & "-" & Text.PadStart(Text.From(Date.Month([Primera compra])), 2, "0"), type nullable text),
+			    CohorteOrden = Table.AddColumn(Cohorte, "CohorteOrden", each if [Primera compra] = null then null else Date.Year([Primera compra]) * 100 + Date.Month([Primera compra]), Int64.Type),
+			    Tipos = Table.TransformColumnTypes(CohorteOrden, {{"R", Int64.Type}, {"F", Int64.Type}, {"M", Int64.Type}})
 			in
-			    Agrupado
+			    Tipos

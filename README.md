@@ -17,8 +17,8 @@ Ayudo a empresas a convertir sus datos en decisiones: análisis estadístico, da
 | 6 | [¿Por qué los clientes no recomiendan?](06-texto-resenas-clientes/) | Análisis de 22 mil reseñas: detecta reseñas negativas (AUC 0,96) y cuantifica los temas de queja por departamento. | Python · NLP · TF-IDF |
 | 7 | [Corregir el sesgo de una encuesta](07-calibracion-encuestas/) | Calibración por raking validada con 500 encuestas simuladas: el error baja 82% y se informa el n efectivo. | Python · muestreo · bootstrap · Monte Carlo |
 | 8 | [¿Conviene hacer descuentos?](08-elasticidad-descuentos-retail/) | Elasticidad precio con efectos fijos en 172 tiendas: ningún descuento se paga; el análisis ingenuo decía lo contrario. | Python · econometría · pricing |
-| 9 | [Dashboard comercial en Power BI](09-dashboard-ventas-ecommerce-powerbi/) | 534 mil ventas de un e-commerce en 3 páginas: ventas, clientes nuevos vs. recurrentes, productos y devoluciones. El 20% de los clientes genera el 75% de las ventas. | Power BI · Power Query · DAX · modelo estrella |
-| 10 | [Panel macroeconómico de Latinoamérica](10-panel-macro-latam-powerbi/) | 17 países y 9 indicadores del Banco Mundial (2000–2024), con agregados bien ponderados y comparador de países. | Power BI · DAX · API Banco Mundial |
+| 9 | [Centro de inteligencia comercial](09-dashboard-ventas-ecommerce-powerbi/) | 534 mil ventas en 4 páginas: KPI vs. mes anterior, segmentación RFM, retención por cohortes, Pareto ABC, canasta de mercado y simulador de devoluciones. | Power BI · DAX avanzado · Power Query · Python |
+| 10 | [Panel macroeconómico de Latinoamérica](10-panel-macro-latam-powerbi/) | 17 países y 9 indicadores del Banco Mundial (2000–2024), con burbujas animadas, agregados bien ponderados y comparador con minigráficos. | Power BI · DAX · API Banco Mundial |
 
 <p align="center">
   <img src="02-dashboard-taxis-nyc/captura.png" width="85%" alt="Dashboard de taxis de Nueva York">
@@ -97,7 +97,7 @@ Freelance data analyst and statistician based in Chile, working in Spanish and E
 6. **Text analytics** (22k product reviews): TF-IDF + logistic regression (AUC 0.96) and complaint-theme lift by department.
 7. **Survey weighting** (UCI Adult): raking calibration, bootstrap CIs, Kish design effect, validated with 500 Monte Carlo surveys.
 8. **Price elasticity** (retail, 172 stores): two-way fixed effects with clustered SEs and bootstrap; shows that discounts destroy margin, and that a naive model would have concluded the opposite.
-9. **Power BI sales dashboard** (UCI Online Retail, 534k rows): star schema, Power Query cleaning and DAX measures for new vs. returning customers, rolling averages and returns.
-10. **Power BI macroeconomic panel** (World Bank, 17 Latin American countries, 2000–2024): GDP-weighted and population-weighted aggregates, median inflation and a country comparator.
+9. **Power BI commercial intelligence report** (UCI Online Retail, 534k rows): star schema, RFM segmentation, cohort retention heatmap, ABC/Pareto, market-basket analysis (Python → Power BI), what-if simulator, decomposition tree and DAX-generated SVG sparklines.
+10. **Power BI macroeconomic panel** (World Bank, 17 Latin American countries, 2000–2024): animated Gapminder-style bubble chart, GDP- and population-weighted aggregates, median inflation and a country comparator.
 
 Every Python script runs in CI on each push, and the Power BI projects (saved as text-based `.pbip`) are structurally validated. Contact: [GitHub](https://github.com/gffreelance1-code).

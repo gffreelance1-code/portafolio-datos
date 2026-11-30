@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "kpi1",
   "position": {
-    "x": 332.5,
-    "y": 80,
+    "x": 330.0,
+    "y": 72,
     "z": 0,
-    "width": 302.5,
-    "height": 100
+    "width": 306.0,
+    "height": 90
   },
   "visual": {
     "visualType": "card",
@@ -22,15 +22,30 @@
                       "Entity": "Ventas"
                     }
                   },
-                  "Property": "Clientes nuevos"
+                  "Property": "% clientes con recompra"
                 }
               },
-              "queryRef": "Ventas.Clientes nuevos",
-              "nativeQueryRef": "Clientes nuevos"
+              "queryRef": "Ventas.% clientes con recompra",
+              "nativeQueryRef": "% clientes con recompra"
             }
           ]
         }
       }
+    },
+    "objects": {
+      "labels": [
+        {
+          "properties": {
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "1L"
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "drillFilterOtherVisuals": true
   }

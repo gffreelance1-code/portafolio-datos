@@ -1,0 +1,147 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "canasta",
+  "position": {
+    "x": 16,
+    "y": 440,
+    "z": 0,
+    "width": 1248,
+    "height": 272
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Canasta"
+                    }
+                  },
+                  "Property": "Producto A"
+                }
+              },
+              "queryRef": "Canasta.Producto A",
+              "nativeQueryRef": "Producto A"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Canasta"
+                    }
+                  },
+                  "Property": "Producto B"
+                }
+              },
+              "queryRef": "Canasta.Producto B",
+              "nativeQueryRef": "Producto B"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Canasta"
+                    }
+                  },
+                  "Property": "Pedidos juntos"
+                }
+              },
+              "queryRef": "Canasta.Pedidos juntos",
+              "nativeQueryRef": "Pedidos juntos"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Canasta"
+                    }
+                  },
+                  "Property": "Lleva B si lleva A"
+                }
+              },
+              "queryRef": "Canasta.Lleva B si lleva A",
+              "nativeQueryRef": "Lleva B si lleva A"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Canasta"
+                    }
+                  },
+                  "Property": "Lleva A si lleva B"
+                }
+              },
+              "queryRef": "Canasta.Lleva A si lleva B",
+              "nativeQueryRef": "Lleva A si lleva B"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Canasta"
+                    }
+                  },
+                  "Property": "Lift"
+                }
+              },
+              "queryRef": "Canasta.Lift",
+              "nativeQueryRef": "Lift"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Canasta"
+                  }
+                },
+                "Property": "Lift"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Productos que se compran juntos (lift = cuántas veces más que por azar) · oportunidades de pack'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -11,25 +11,33 @@
     "#EC4647"
   ],
   "background": "#FFFFFF",
-  "foreground": "#191919",
+  "foreground": "#1F2A44",
   "tableAccent": "#257DE0",
   "good": "#0AAC23",
   "neutral": "#FBB315",
   "bad": "#DC3C3D",
+  "maximum": "#257DE0",
+  "center": "#9DC8F7",
+  "minimum": "#FFFFFF",
   "textClasses": {
     "title": {
       "fontFace": "Segoe UI Semibold",
-      "color": "#191919",
-      "fontSize": 12
+      "color": "#1F2A44",
+      "fontSize": 11
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#1F2A44",
+      "fontSize": 11
     },
     "label": {
       "fontFace": "Segoe UI",
-      "color": "#666666",
-      "fontSize": 10
+      "color": "#5B6B82",
+      "fontSize": 9
     },
     "callout": {
       "fontFace": "Segoe UI Semibold",
-      "color": "#191919",
+      "color": "#1F2A44",
       "fontSize": 24
     }
   }

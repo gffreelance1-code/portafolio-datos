@@ -98,6 +98,30 @@ table Macro
 		formatString: 0%
 		displayFolder: Actividad
 
+	measure 'Crecimiento 2000-2024 (tendencia)' =
+			VAR datos =
+			    ADDCOLUMNS ( ALL ( Macro[Año] ), "@v", COALESCE ( [Crecimiento PIB], 0 ) )
+			VAR n = COUNTROWS ( datos )
+			VAR vmin = MINX ( datos, [@v] )
+			VAR vmax = MAXX ( datos, [@v] )
+			VAR rango = IF ( vmax = vmin, 1, vmax - vmin )
+			VAR conIndice =
+			    ADDCOLUMNS ( datos, "@i", RANKX ( datos, Macro[Año], , ASC ) )
+			VAR yCero = IF ( vmin < 0 && vmax > 0, 28 - ( 0 - vmin ) * 26 / rango, BLANK () )
+			VAR lineaRef = IF ( ISBLANK ( yCero ), "", "<line x1='0' x2='100' y1='" & FORMAT ( yCero, "0.0", "en-US" ) & "' y2='" & FORMAT ( yCero, "0.0", "en-US" ) & "' stroke='%23C3CBD8' stroke-width='1'/>" )
+			VAR puntos =
+			    CONCATENATEX (
+			        conIndice,
+			        FORMAT ( ( [@i] - 1 ) * 100 / MAX ( n - 1, 1 ), "0.0", "en-US" ) & ","
+			            & FORMAT ( 28 - ( [@v] - vmin ) * 26 / rango, "0.0", "en-US" ),
+			        " ", Macro[Año], ASC
+			    )
+			RETURN
+			    "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 30' preserveAspectRatio='none'>"
+			        & lineaRef & "<polyline fill='none' stroke='%23257DE0' stroke-width='2' points='" & puntos & "'/></svg>"
+		displayFolder: Actividad
+		dataCategory: ImageUrl
+
 	column ISO3
 		dataType: string
 		isHidden

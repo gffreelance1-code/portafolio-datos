@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "kpi0",
   "position": {
-    "x": 20.0,
-    "y": 80,
+    "x": 16.0,
+    "y": 72,
     "z": 0,
-    "width": 302.5,
-    "height": 100
+    "width": 306.0,
+    "height": 90
   },
   "visual": {
     "visualType": "card",
@@ -22,15 +22,37 @@
                       "Entity": "Ventas"
                     }
                   },
-                  "Property": "Unidades vendidas"
+                  "Property": "Productos vendidos"
                 }
               },
-              "queryRef": "Ventas.Unidades vendidas",
-              "nativeQueryRef": "Unidades vendidas"
+              "queryRef": "Ventas.Productos vendidos",
+              "nativeQueryRef": "Productos vendidos"
             }
           ]
         }
       }
+    },
+    "objects": {
+      "labels": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1.0D"
+                }
+              }
+            },
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "0L"
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "drillFilterOtherVisuals": true
   }
