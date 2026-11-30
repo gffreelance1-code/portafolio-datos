@@ -3,6 +3,7 @@
 **Tipo de trabajo:** modelo predictivo (clasificación) con evaluación de impacto en el negocio
 **Herramientas:** Python (pandas, scikit-learn, Matplotlib)
 **Pregunta de negocio:** una empresa de telecomunicaciones pierde al 26,5% de sus clientes. Quiere saber quiénes tienen más riesgo de irse y a cuántos le conviene ofrecer un descuento de retención.
+**Demo en vivo:** [¿conviene llamar a este cliente?](https://huggingface.co/spaces/gfAnalytics/churn-demo-gf) en Hugging Face. Corre en el navegador y la primera carga tarda cerca de 1 minuto.
 
 ## Resultado en una línea
 

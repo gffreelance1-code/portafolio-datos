@@ -82,7 +82,7 @@ valor = prob * EXITO_OFERTA * cargo * MESES_VALOR - (COSTO_CONTACTO + DESCUENTO_
 
 st.divider()
 c1, c2 = st.columns(2)
-c1.metric("Probabilidad de irse", f"{prob:.0%}", f"{prob - tasa:+.0%} vs. promedio", delta_color="inverse")
+c1.metric("Probabilidad de irse", f"{prob:.0%}", f"{(prob - tasa) * 100:+.0f} puntos vs. promedio ({tasa:.0%})", delta_color="inverse")
 c2.metric("Valor esperado de llamarlo", f"USD {valor:,.0f}")
 if valor > 0:
     st.success("✅ **Conviene contactarlo.** Lo que se espera recuperar supera el costo de la llamada y el descuento.")
