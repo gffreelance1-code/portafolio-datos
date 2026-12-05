@@ -8,7 +8,6 @@ RAIZ = Path(__file__).resolve().parent
 SCRIPTS = [
     "01-precios-diamantes-estadistica/analisis.py",
     "02-dashboard-taxis-nyc/construir_dashboard.py",
-    "03-fuga-clientes-telco/modelo.py",
     "04-pronostico-autos-noruega/pronostico.py",
     "05-sql-tienda-musica/ejecutar.py",
     "06-texto-resenas-clientes/analisis_texto.py",
